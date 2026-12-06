@@ -14,5 +14,9 @@
   "run": "Every workflow run with Fieldwork's own modules before the project was written: 14 of 14 finished. Sierra Leone's line list, which the project reads by its address, was read for the run from that repository at the commit its address names and checked against the digest the step keeps."
  },
  "licence": "NOTICE.txt",
- "doesNotEstablish": "That each chart is the best for its data: the charts taken are the examples' own; the three built here show what Chart can draw. Seen as a gallery in Chromium for experiment 244 on 2026-12-06, before Sierra Leone's heat map replaced one built here; this project as written was run in Node, not opened in a browser."
+ "doesNotEstablish": "That each chart is the best for its data: the charts taken are the examples' own; the three built here show what Chart can draw. Nor that every figure is legible at half width: experiment 244 measured the smallest print of half-width charts as small, and that is open in Fieldwork.",
+ "gallery": {
+  "seen": "2026-12-06, Chromium, Fieldwork 70eaf101 served locally: the project imported, Sierra Leone's line list fetched (answered from that repository at the commit its address names, so nothing was downloaded), every workflow run, and Draft as Gallery laid out: 14 of 14 workflows ran, 19 figures, no page error, no request outside the page.",
+  "not": "WebKit, a phone, or the published site."
+ }
 }
