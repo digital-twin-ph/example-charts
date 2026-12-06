@@ -1,0 +1,34 @@
+Charts from the worked examples
+
+The workflows in fieldwork-project.json.gz carry data from Fieldwork's worked examples. Each keeps its example's terms.
+This repository's own files (scripts, README, sources.json, provenance.json) are CC0-1.0; see LICENSE.
+
+Snow's South London water supply study, 1854 (example-1855-cholera-south-london)
+  John Snow, On the Mode of Communication of Cholera, 2nd edition, 1855: public domain. Tables VIII and XII as
+  transcribed by that example, CC0-1.0.
+
+The Oswego church supper, 1940 (example-1940-oswego-church-supper)
+  CDC Case Studies in Applied Epidemiology No. 401-303, which carries no copyright notice that was found; used as
+  public domain, which is a reasonable reading and not a confirmed fact.
+
+MERS in Korea, 2015 (example-2015-mers-korea)
+  The R package outbreaks (reconverse), mers_korea_2015, compiled by ECDC's Epidemic Intelligence from public
+  information. No licence is stated for the data; the package describes it as meant for teaching, and it is used here on
+  that basis, attributed.
+  Korea Disease Control and Prevention Agency, all 185 confirmed cases, data.go.kr 15155636, no restriction on use.
+
+Syndromic surveillance, 2026 (example-2026-syndromic-surveillance)
+  Made up for that example; no record describes a person. CC-BY-4.0. Credit: the Fieldwork project.
+
+Measles in Sierra Leone, 2019 (example-2019-sierra-leone-measles)
+  Sierra Leone Field Epidemiology Training Program, measles line list, used with the programme's agreement for
+  distributable training materials; de-identified and made semi-synthetic by the Fieldwork project. No row is a person.
+  The line list is read from that repository by its address; it is not copied here.
+
+Ebola, bats and mining: the literature, 2014 to 2024 (example-2026-drc-ebola)
+  OpenAlex (CC0), Europe PMC and PubMed Central (their services' terms, not reviewed), searched 2026-12-06; abstracts
+  removed.
+
+Vaccination coverage in Nigeria, 2005 and 2024 (example-2024-nigeria-immunization)
+  WorldPop, Modelled vaccination coverage and zero-dose estimates for Nigeria, 2000-2024, version 1.0,
+  doi:10.5258/SOTON/WP00880. CC-BY-4.0. Credit: WorldPop, University of Southampton.

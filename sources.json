@@ -1,0 +1,149 @@
+{
+ "what": "Where each workflow of fieldwork-project.json.gz came from: taken from an example at a commit, or built here on a table taken from one.",
+ "examples": [
+  {
+   "repository": "https://github.com/digital-twin-ph/example-1855-cholera-south-london",
+   "commit": "37fb5715df900711da75428105ef6c0234b1a5b0",
+   "file": "fieldwork-project.json.gz",
+   "sha256": "8d3780210fcdc3bcc38e9be203be9bca2ba6455ebd2830548461cce1ecce042e",
+   "bytes": 479356
+  },
+  {
+   "repository": "https://github.com/digital-twin-ph/example-1940-oswego-church-supper",
+   "commit": "55d074c10d3181400b24d6db20719246d356c586",
+   "file": "fieldwork-project.json.gz",
+   "sha256": "08ae6d529f8aa5be7065feda893f50bbb34d369de5f99f78184121d0ac90d273",
+   "bytes": 36451
+  },
+  {
+   "repository": "https://github.com/digital-twin-ph/example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7",
+   "file": "fieldwork-project.json.gz",
+   "sha256": "7909146840bd5319db24c2196ad5309862283a349ce4143418308712e358c9a1",
+   "bytes": 156872
+  },
+  {
+   "repository": "https://github.com/digital-twin-ph/example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "file": "fieldwork-project.json.gz",
+   "sha256": "52401861279d72f2bd5e8e2b1b02c9e4d64741ce0c3545bb0ce72e7de31375d2",
+   "bytes": 2314356
+  },
+  {
+   "repository": "https://github.com/digital-twin-ph/example-2019-sierra-leone-measles",
+   "commit": "00fdcc2115c13b23eb3cf0e470d092b0c68ef26b",
+   "file": "fieldwork-project.json.gz",
+   "sha256": "5052262a9d7d44f36adadfdf67fe9e714ba0e6b63fe3b77be1a28e7673a1f0f5",
+   "bytes": 827282
+  },
+  {
+   "repository": "https://github.com/digital-twin-ph/example-2026-drc-ebola",
+   "commit": "753f6c14e289209cd596e4d8a0f9873498873564",
+   "file": "fieldwork-project.json.gz",
+   "sha256": "413157195b887deb9085e18186118d09476c5acea59c8155713f1f7c1d1c925a",
+   "bytes": 459167
+  },
+  {
+   "repository": "https://github.com/digital-twin-ph/example-2024-nigeria-immunization",
+   "commit": "e814f3dc79ae4835e7b190065ad4835d1542cf48",
+   "file": "fieldwork-project.json.gz",
+   "sha256": "88223a18775d18a785b9727da6c01ab7d1063998eda9597ac3c818679343b399",
+   "bytes": 8275260
+  }
+ ],
+ "workflows": [
+  {
+   "workflow": "How many died per 1,000 people in each sub-district?",
+   "from": "example-1855-cholera-south-london",
+   "commit": "37fb5715df900711da75428105ef6c0234b1a5b0"
+  },
+  {
+   "workflow": "How did cholera in 1854 compare with 1849?",
+   "from": "example-1855-cholera-south-london",
+   "commit": "37fb5715df900711da75428105ef6c0234b1a5b0"
+  },
+  {
+   "workflow": "When did they fall ill?",
+   "from": "example-1940-oswego-church-supper",
+   "commit": "55d074c10d3181400b24d6db20719246d356c586"
+  },
+  {
+   "workflow": "Who infected whom, and where?",
+   "from": "example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7"
+  },
+  {
+   "workflow": "Who were the 185 cases KDCA confirmed?",
+   "from": "example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7"
+  },
+  {
+   "workflow": "How many did each case infect?",
+   "from": "example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7"
+  },
+  {
+   "workflow": "Did it come in waves?",
+   "from": "example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7"
+  },
+  {
+   "workflow": "Was there an unusual rise in any syndrome?",
+   "from": "example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b"
+  },
+  {
+   "workflow": "How do the methods differ?",
+   "from": "example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b"
+  },
+  {
+   "workflow": "Which districts had cases, and when?",
+   "from": "example-2019-sierra-leone-measles",
+   "commit": "00fdcc2115c13b23eb3cf0e470d092b0c68ef26b"
+  },
+  {
+   "workflow": "What has been published on Ebola, bats and mining, where, and when?",
+   "from": "example-2026-drc-ebola",
+   "commit": "753f6c14e289209cd596e4d8a0f9873498873564"
+  },
+  {
+   "workflow": "Who came to the emergency departments, by age and sex?",
+   "built": true,
+   "table": {
+    "from": "example-2026-syndromic-surveillance",
+    "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+    "workflow": "How do the methods differ?"
+   }
+  },
+  {
+   "workflow": "How many visits did each facility have a day?",
+   "built": true,
+   "table": {
+    "from": "example-2026-syndromic-surveillance",
+    "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+    "workflow": "How do the methods differ?"
+   }
+  },
+  {
+   "workflow": "Did DTP1 coverage rise from 2005 to 2024 in each LGA?",
+   "built": true,
+   "table": {
+    "from": "example-2024-nigeria-immunization",
+    "commit": "e814f3dc79ae4835e7b190065ad4835d1542cf48",
+    "workflow": "What changed from 2005 to 2024?"
+   }
+  }
+ ],
+ "charts": {
+  "bars": 6,
+  "dots": 1,
+  "heatmap": 1,
+  "pyramid": 1,
+  "series": 6,
+  "stacked": 1,
+  "strip": 1,
+  "tree": 1,
+  "xy": 1
+ }
+}
