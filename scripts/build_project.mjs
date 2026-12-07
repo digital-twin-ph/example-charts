@@ -174,6 +174,13 @@ reproduce('layer_falkensee', 'Line Chart with Highlighted Rectangles', SYN, ...D
     periods: [{from: '2026-04-13', to: '2026-04-22', label: 'Seeded outbreak, North General'}, {from: '2026-05-04', to: '2026-05-24', label: 'Seeded measles cluster, Riverside'}],
     chartTitle: 'Gastrointestinal and rash visits each day, with the seeded outbreak and measles cluster, January to June 2026'});
 
+reproduce('layer_line_rolling_mean_point_raw', 'Layering Rolling Averages over Raw Values', MERS, 'Did it come in waves?', 'table_input-1794680000001',
+  {mark: 'point', trend: {kind: 'moving', periods: 7}, chartTitle: 'MERS cases by day of onset, with the 7-day moving average, South Korea, 2015'},
+  [node('by-day', 'case_series', {label: 'Cases by day of onset', source: 'table', dateField: 'dt_onset', dateKind: 'onset', period: 'day', rowAsCase: true, caseId: 'id'})]);
+reproduce('layer_line_mean_point_raw', 'Layering Averages over Raw Values', MERS, 'Did it come in waves?', 'table_input-1794680000001',
+  {mark: 'point', trend: {kind: 'mean-by', unit: 'week'}, chartTitle: 'MERS cases by day of onset, with the mean of each week, South Korea, 2015'},
+  [node('by-day', 'case_series', {label: 'Cases by day of onset', source: 'table', dateField: 'dt_onset', dateKind: 'onset', period: 'day', rowAsCase: true, caseId: 'id'})]);
+
 // Other: shaped by a step first
 reproduce('lookup', 'Lookup', SL, XII[0], 'select_rows-1793490592655', {copy: 'chart_output-1793490594441'});
 reproduce('layer_point_errorbar_ci', 'Error Bars Showing Confidence Interval', SAL, 'Adjusted for age and sex, is Galia melon still the answer?', 'regression-1793810617601',
@@ -204,6 +211,8 @@ const ASK = {
   layer_bar_annotations: 'In which weeks were more MERS cases reported than in the median week?',
   layer_precipitation_mean: 'Which weeks had more visits than the weekly mean?',
   layer_falkensee: 'Did the seeded outbreak and measles cluster show in the daily visits?',
+  layer_line_rolling_mean_point_raw: 'How did MERS onsets rise and fall, smoothed over a week?',
+  layer_line_mean_point_raw: 'How many MERS cases fell ill on an average day of each week?',
 };
 
 // THE WORKFLOWS, one per gallery example: the example's steps, any added, and the chart named after the gallery example.

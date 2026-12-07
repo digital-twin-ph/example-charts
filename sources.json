@@ -447,6 +447,36 @@
    "stepsAdded": []
   },
   {
+   "workflow": "Layering Rolling Averages over Raw Values: How did MERS onsets rise and fall, smoothed over a week?",
+   "vegaLite": {
+    "example": "layer_line_rolling_mean_point_raw",
+    "title": "Layering Rolling Averages over Raw Values",
+    "url": "https://vega.github.io/vega-lite/examples/layer_line_rolling_mean_point_raw.html"
+   },
+   "from": "example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7",
+   "workflowTaken": "Did it come in waves?",
+   "stepsTaken": 1,
+   "stepsAdded": [
+    "Cases by day of onset"
+   ]
+  },
+  {
+   "workflow": "Layering Averages over Raw Values: How many MERS cases fell ill on an average day of each week?",
+   "vegaLite": {
+    "example": "layer_line_mean_point_raw",
+    "title": "Layering Averages over Raw Values",
+    "url": "https://vega.github.io/vega-lite/examples/layer_line_mean_point_raw.html"
+   },
+   "from": "example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7",
+   "workflowTaken": "Did it come in waves?",
+   "stepsTaken": 1,
+   "stepsAdded": [
+    "Cases by day of onset"
+   ]
+  },
+  {
    "workflow": "Lookup: How did cholera in 1854 compare with 1849?",
    "vegaLite": {
     "example": "lookup",

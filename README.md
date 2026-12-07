@@ -6,12 +6,12 @@ gallery example, named after it and the question it answers. Open `fieldwork-pro
 gallery, so its **Notes** tab shows every chart on one page, each numbered, captioned and naming the workflow it came from.
 
 Fieldwork's [chart gallery inventory](https://github.com/fieldwork-app/fieldwork/blob/main/docs/audits/chart-gallery-inventory.md)
-marks 32 gallery examples that Chart draws, or draws after a step. **30 are here.** The other 2 are listed below,
+marks 34 gallery examples that Chart draws, or draws after a step. **32 are here.** The other 2 are listed below,
 with 5 that were marked as drawn after a step and turned out to need a step Fieldwork does not have.
 
-Numbers 26 and 27 draw a line across the chart, and 28 shades two labelled periods: the outbreak and the measles cluster
-the example seeded. They need Chart 0.29.0 (Fieldwork 0.219) or later; an earlier Chart draws them without the line
-or the periods.
+Numbers 26 to 30 need Chart 0.29.0 (Fieldwork 0.219) or later: 26 and 27 draw a line across the chart, 28 shades the
+outbreak and the measles cluster the example seeded, and 29 and 30 draw a line through the values. An earlier Chart
+draws them without those lines and periods.
 
 Each workflow is a worked example's own steps, copied from that example at the commit named in `sources.json`, up to
 the table the chart needs. Where the example's table is not yet the gallery example's shape, a step is added after them,
@@ -47,8 +47,10 @@ named in the last column.
 | 26 | [Bar Chart Highlighting Values beyond a Threshold](https://vega.github.io/vega-lite/examples/layer_bar_annotations.html) | [MERS in South Korea, 2015](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7): Who were the 185 cases KDCA confirmed? | — |
 | 27 | [Mean overlay over precipitation chart](https://vega.github.io/vega-lite/examples/layer_precipitation_mean.html) | [Syndromic surveillance, 2026](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b): How do the methods differ? | Visits by week |
 | 28 | [Line Chart with Highlighted Rectangles](https://vega.github.io/vega-lite/examples/layer_falkensee.html) | [Syndromic surveillance, 2026](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b): How do the methods differ? | — |
-| 29 | [Lookup](https://vega.github.io/vega-lite/examples/lookup.html) | [South London, 1854](https://github.com/digital-twin-ph/example-1855-cholera-south-london/tree/37fb5715df900711da75428105ef6c0234b1a5b0): How did cholera in 1854 compare with 1849? | — |
-| 30 | [Error Bars Showing Confidence Interval](https://vega.github.io/vega-lite/examples/layer_point_errorbar_ci.html) | [Salmonella in Germany, 2021](https://github.com/digital-twin-ph/example-2021-salmonella-germany/tree/10e03829a6b9a7efdb1dea3274f2e12a422a671a): Adjusted for age and sex, is Galia melon still the answer? | — |
+| 29 | [Layering Rolling Averages over Raw Values](https://vega.github.io/vega-lite/examples/layer_line_rolling_mean_point_raw.html) | [MERS in South Korea, 2015](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7): Did it come in waves? | Cases by day of onset |
+| 30 | [Layering Averages over Raw Values](https://vega.github.io/vega-lite/examples/layer_line_mean_point_raw.html) | [MERS in South Korea, 2015](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7): Did it come in waves? | Cases by day of onset |
+| 31 | [Lookup](https://vega.github.io/vega-lite/examples/lookup.html) | [South London, 1854](https://github.com/digital-twin-ph/example-1855-cholera-south-london/tree/37fb5715df900711da75428105ef6c0234b1a5b0): How did cholera in 1854 compare with 1849? | — |
+| 32 | [Error Bars Showing Confidence Interval](https://vega.github.io/vega-lite/examples/layer_point_errorbar_ci.html) | [Salmonella in Germany, 2021](https://github.com/digital-twin-ph/example-2021-salmonella-germany/tree/10e03829a6b9a7efdb1dea3274f2e12a422a671a): Adjusted for age and sex, is Galia melon still the answer? | — |
 
 ## Not here yet
 
@@ -75,7 +77,7 @@ Each one Chart or a step closes later is added here.
 
 | File | What it is |
 | --- | --- |
-| `fieldwork-project.json.gz` | The Fieldwork project: 30 workflows, one for each gallery example |
+| `fieldwork-project.json.gz` | The Fieldwork project: 32 workflows, one for each gallery example |
 | `sources.json` | Which gallery example each workflow reproduces, the worked example and commit its steps were taken from, and the steps added |
 | `scripts/build_project.mjs` | Builds the project from the examples at those commits with Fieldwork's own modules, and runs every workflow before writing |
 | `provenance.json` | What was run, when, and with which versions |
