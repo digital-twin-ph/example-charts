@@ -1,22 +1,22 @@
 {
- "what": "Vega-Lite's example gallery, 27 of the 34 examples Fieldwork's Chart draws, each drawn from a worked example's own data and steps.",
+ "what": "Vega-Lite's example gallery: 32 of the 34 examples Fieldwork's Chart draws, and six of its maps drawn by Map, each from a worked example's own data and steps.",
  "project": {
   "by": "scripts/build_project.mjs",
   "fieldwork": {
    "repository": "https://github.com/fieldwork-app/fieldwork",
-   "commit": "13e791ae, with the uncommitted 0.218 work that shows a gallery on the Notes tab",
-   "version": "0.218.0 (in development)"
+   "commit": "e0e1f589, with the uncommitted 0.219 work that lets Run workflows run a network built from a line layer",
+   "version": "0.219.0 (in development)"
   },
-  "built": "2026-12-06",
+  "built": "2026-12-07",
   "file": "fieldwork-project.json.gz",
-  "sha256": "c0387225184aa68f3decc57ea93718cb2427737a4a6a3198f45dbcf8540c0aa8",
+  "sha256": "fefd779ac2c84e9450dc3ea6e083b5b2b00e71179bdfd016a27f492a098bc223",
   "sources": "sources.json",
-  "run": "Every workflow run with Fieldwork's own modules before the project was written: 27 of 27 finished."
+  "run": "Every workflow run with Fieldwork's own modules before the project was written: 38 of 38 finished."
  },
  "licence": "NOTICE.txt",
  "doesNotEstablish": "That each chart is a good choice for its data, or matches its gallery example in every detail: the form is the gallery's, the styling Fieldwork's. Nor that every figure is legible at half width: experiment 244 measured the smallest print of half-width charts as small, and that is open in Fieldwork.",
  "gallery": {
-  "seen": "2026-12-06, Chromium, Fieldwork served locally from the 0.218 worktree: the project imported, all 27 workflows run (27 ran), and the Notes tab showed the gallery, Figures 1 to 27, each captioned with its gallery example's title.",
+  "seen": "2026-12-07, Chromium, Fieldwork served locally from the 0.219 worktree: the project imported, all 38 workflows run from the Notes tab (38 ran), and the gallery showed Figures 1 to 38, the six maps as 33 to 38. Each map was also run alone and its PNG download looked at.",
   "not": "WebKit, a phone, or the published site."
  }
 }
