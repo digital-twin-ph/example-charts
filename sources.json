@@ -56,6 +56,13 @@
    "file": "fieldwork-project.json.gz",
    "sha256": "9746667ec667551e6a4be45cde0847a16a19790cfd1f85accb88dd291ae89b5c",
    "bytes": 46278483
+  },
+  {
+   "repository": "https://github.com/digital-twin-ph/example-2026-open-access-epi-journals",
+   "commit": "2a3240db6e3f5d68b298395e8acdb079f00bb832",
+   "file": "fieldwork-project.json.gz",
+   "sha256": "5f4f63458bb7e751714d04a7e3402b3c72b9cac599cd87257cc18442c8fc113e",
+   "bytes": 11633273
   }
  ],
  "workflows": [
@@ -585,6 +592,24 @@
    "commit": "d56025bae15a8c66ee50d5ec069d1aed6ae34b58",
    "workflowTaken": "How far is Nimule from Pakwach along the Albert Nile?",
    "stepsTaken": 8,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Which countries' authors publish open-access field epidemiology together?",
+   "vegaLite": null,
+   "from": "example-2026-open-access-epi-journals",
+   "commit": "2a3240db6e3f5d68b298395e8acdb079f00bb832",
+   "workflowTaken": "Which journals publish open-access field epidemiology, how many works a year, and where are their authors?",
+   "stepsTaken": 9,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Who writes together in Eurosurveillance?",
+   "vegaLite": null,
+   "from": "example-2026-open-access-epi-journals",
+   "commit": "2a3240db6e3f5d68b298395e8acdb079f00bb832",
+   "workflowTaken": "Which journals publish open-access field epidemiology, how many works a year, and where are their authors?",
+   "stepsTaken": 11,
    "stepsAdded": []
   }
  ]

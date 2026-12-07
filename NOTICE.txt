@@ -41,6 +41,12 @@ Vaccination coverage in Nigeria, 2005 and 2024 (example-2024-nigeria-immunizatio
   WorldPop, Modelled vaccination coverage and zero-dose estimates for Nigeria, 2000-2024, version 1.0,
   doi:10.5258/SOTON/WP00880. CC-BY-4.0. Credit: WorldPop, University of Southampton.
 
+Open-access field epidemiology, 2020 to 2025 (example-2026-open-access-epi-journals)
+  Its two networks: the countries whose authors publish together, and who writes together in Eurosurveillance.
+  Works from OpenAlex (openalex.org), CC0 1.0; from Europe PMC and from PubMed Central through NCBI's E-utilities, their
+  bibliographic records under those services' terms of use, which that example did not review (2026-12-01).
+  Abstracts were removed before the search was saved. The search is carried by both workflows' steps.
+
 Street networks: three sources, and routes across a border (example-2026-drc-street-networks)
   Its three maps: Bunia's streets by source, the landings across Lake Albert, and the Albert Nile.
   OpenStreetMap, read from Geofabrik's extracts dated 2026-12-04: (c) OpenStreetMap contributors, ODbL 1.0

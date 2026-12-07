@@ -3,7 +3,7 @@
 The [Vega-Lite example gallery](https://vega.github.io/vega-lite/examples/), drawn by
 [Fieldwork](https://github.com/fieldwork-app/fieldwork)'s Chart from the worked examples' own data. Each workflow is one
 gallery example, named after it and the question it answers. Open `fieldwork-project.json.gz` in Fieldwork and run it: the project writes towards a
-gallery, so its **Notes** tab shows every chart and map on one page, each numbered, captioned and naming the workflow it
+gallery, so its **Notes** tab shows every chart, map and network on one page, each numbered, captioned and naming the workflow it
 came from.
 
 Fieldwork's [chart gallery inventory](https://github.com/fieldwork-app/fieldwork/blob/main/docs/audits/chart-gallery-inventory.md)
@@ -74,6 +74,17 @@ download, and was skipped.
 Number 37 was to be the census example's Rwanda map, four sources side by side. Its steps read raster windows that
 the browser keeps, which the build here, run outside a browser, cannot, so Bunia's streets by source stand in.
 
+## Networks
+
+Vega-Lite's gallery has no network, so these two are Fieldwork's only: the open-access example's own Network steps,
+copied with every step before them and not changed. They need Fieldwork 0.219 or later, where a network is drawn in the
+Notes and a gallery; before it, a network wrote no note and could not be printed.
+
+| | Network | Taken from |
+| --- | --- | --- |
+| 39 | Countries whose authors publish together | [Open-access field epidemiology](https://github.com/digital-twin-ph/example-2026-open-access-epi-journals/tree/2a3240db6e3f5d68b298395e8acdb079f00bb832): Which countries' authors publish open-access field epidemiology together? |
+| 40 | Who writes together in Eurosurveillance | [Open-access field epidemiology](https://github.com/digital-twin-ph/example-2026-open-access-epi-journals/tree/2a3240db6e3f5d68b298395e8acdb079f00bb832): Who writes together in Eurosurveillance? |
+
 ## Not here yet
 
 Chart draws these; no worked example has the data for them yet:
@@ -99,7 +110,7 @@ Each one Chart or a step closes later is added here.
 
 | File | What it is |
 | --- | --- |
-| `fieldwork-project.json.gz` | The Fieldwork project: 38 workflows, one for each gallery example: 32 charts and 6 maps |
+| `fieldwork-project.json.gz` | The Fieldwork project: 40 workflows: 32 charts and 6 maps, one for each gallery example, and 2 networks |
 | `sources.json` | Which gallery example each workflow reproduces, the worked example and commit its steps were taken from, and the steps added |
 | `scripts/build_project.mjs` | Builds the project from the examples at those commits with Fieldwork's own modules, and runs every workflow before writing |
 | `provenance.json` | What was run, when, and with which versions |

@@ -1,22 +1,22 @@
 {
- "what": "Vega-Lite's example gallery: 32 of the 34 examples Fieldwork's Chart draws, and six of its maps drawn by Map, each from a worked example's own data and steps.",
+ "what": "Vega-Lite's example gallery: 32 of the 34 examples Fieldwork's Chart draws, and six of its maps drawn by Map, each from a worked example's own data and steps; and two networks drawn by Network, which the gallery has none of.",
  "project": {
   "by": "scripts/build_project.mjs",
   "fieldwork": {
    "repository": "https://github.com/fieldwork-app/fieldwork",
-   "commit": "e0e1f589, with the uncommitted 0.219 work that lets Run workflows run a network built from a line layer",
+   "commit": "444e0ba1",
    "version": "0.219.0 (in development)"
   },
   "built": "2026-12-07",
   "file": "fieldwork-project.json.gz",
-  "sha256": "fefd779ac2c84e9450dc3ea6e083b5b2b00e71179bdfd016a27f492a098bc223",
+  "sha256": "cdec09543d21040078c5434cd6380045caefee0c505107188d48f9ce9b0fb364",
   "sources": "sources.json",
-  "run": "Every workflow run with Fieldwork's own modules before the project was written: 38 of 38 finished."
+  "run": "Every workflow run with Fieldwork's own modules before the project was written: 40 of 40 finished."
  },
  "licence": "NOTICE.txt",
  "doesNotEstablish": "That each chart is a good choice for its data, or matches its gallery example in every detail: the form is the gallery's, the styling Fieldwork's. Nor that every figure is legible at half width: experiment 244 measured the smallest print of half-width charts as small, and that is open in Fieldwork.",
  "gallery": {
-  "seen": "2026-12-07, Chromium, Fieldwork served locally from the 0.219 worktree: the project imported, all 38 workflows run from the Notes tab (38 ran), and the gallery showed Figures 1 to 38, the six maps as 33 to 38. Each map was also run alone and its PNG download looked at.",
+  "seen": "2026-12-07, Chromium, Fieldwork 444e0ba1 served locally from the 0.219 worktree: the project imported, all 40 workflows run from the Notes tab (40 ran), and the gallery showed Figures 1 to 40, the six maps as 33 to 38 and the two networks as 39 and 40.",
   "not": "WebKit, a phone, or the published site."
  }
 }

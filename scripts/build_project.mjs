@@ -21,8 +21,9 @@ const [fieldwork, examples] = process.argv.slice(2);
 if (!fieldwork || !examples) throw new Error('Usage: node scripts/build_project.mjs <Fieldwork, built> <the example repositories>');
 const from = path => import(pathToFileURL(join(fieldwork, 'build', path)).href);
 const {syncProjectManifest} = await from('project-manifest.js');
+const {assignPayloadRefs} = await from('project.js');
 const {executeWorkflow, validateWorkflow} = await from('core.js');
-const {workflowOfProject} = await from('project-document.js');
+const {workflowOfProject, projectDocument} = await from('project-document.js');
 const root = join(dirname(new URL(import.meta.url).pathname), '..');
 
 // THE EXAMPLES, each at the commit Fieldwork pins.
@@ -34,6 +35,7 @@ const AT = {
   'example-2024-nigeria-immunization': 'e814f3dc79ae4835e7b190065ad4835d1542cf48',
   'example-2026-drc-ebola': '753f6c14e289209cd596e4d8a0f9873498873564',
   'example-2026-drc-street-networks': 'd56025bae15a8c66ee50d5ec069d1aed6ae34b58',
+  'example-2026-open-access-epi-journals': '2a3240db6e3f5d68b298395e8acdb079f00bb832',
   'example-2026-syndromic-surveillance': '9c09950378258992c7ee910047e6aca56b726b6b',
 };
 const read = new Map();
@@ -75,6 +77,9 @@ const reproduce = (key, title, repo, workflow, at, chart, steps = []) => gallery
 /** A MAP FROM A WORKED EXAMPLE (the practitioner, 2026-12-07: "And let's include some of our maps from worked examples"):
  *  the example's own map step `at` and every step it reads, as the example has them; `title` names the map. */
 const reproduceMap = (key, title, repo, workflow, at, settings = {}) => gallery.push({key, title, repo, workflow, at, map: settings, steps: []});
+/** A NETWORK FROM A WORKED EXAMPLE (the practitioner, 2026-12-07: "We should also include Network outputs"): the example's
+ *  own Network step `at` and every step it reads. Vega-Lite's gallery has no network, so these are Fieldwork's only. */
+const reproduceNetwork = (key, title, repo, workflow, at) => gallery.push({key, title, repo, workflow, at, network: true, steps: []});
 
 // AUTHORED RULES that compute one column from two, as an example's own rules do.
 const compute = (label, fields, column, left, operator, right) => node('compute', 'apply_ruleset', {label,
@@ -201,6 +206,12 @@ reproduceMap('geo_rule', 'Rules (line segments) Connecting SEA to every Airport 
 reproduceMap('geo_repeat', 'Three Choropleths Representing Disjoint Data from the Same Table', ST, 'Which streets reach Bunia\'s hospital on foot, by source?', 'map');
 reproduceMap('geo_line', 'Line between Airports in the U.S.', ST, 'How far is Nimule from Pakwach along the Albert Nile?', 'map');
 
+// Networks: Fieldwork's own, as Vega-Lite's gallery has none. The open-access example's two, drawn by its Network steps.
+const OA = 'example-2026-open-access-epi-journals';
+const OA_W = 'Which journals publish open-access field epidemiology, how many works a year, and where are their authors?';
+reproduceNetwork('network_countries', 'Countries whose authors publish together', OA, OA_W, 'network_output-1797000017000');
+reproduceNetwork('network_coauthors', 'Who writes together in Eurosurveillance', OA, OA_W, 'network_output-1797000023000');
+
 // THE QUESTION EACH ANSWERS. A worked example's workflow is named for the question it answers (the practitioner,
 // 2026-11-15), so each is named for its gallery example and its question. Where none is given here, the chart answers
 // the question of the workflow its steps were taken from.
@@ -220,6 +231,8 @@ const ASK = {
   line_overlay_stroked: 'How many visits were there each week?',
   repeat_layer: 'How did each syndrome’s visits change week by week?',
   line_color_halo: 'When did each generation of MERS cases fall ill?',
+  network_countries: 'Which countries\' authors publish open-access field epidemiology together?',
+  network_coauthors: 'Who writes together in Eurosurveillance?',
   rect_heatmap: 'Which syndromes came to which facilities?',
   rect_heatmap_weather: 'How many visits did each facility have each day?',
   rect_lasagna: 'How many visits did each syndrome have each day?',
@@ -256,7 +269,9 @@ for (const g of gallery) {
     if (s.type === 'apply_ruleset') chain.edges[chain.edges.length - 1].port = 'projections';
     last = id;
   });
-  if (g.map) {
+  if (g.network) {
+    // drawn by the example's own Network step, unchanged
+  } else if (g.map) {
     const drawn = chain.nodes.find(n => n.id === g.at);
     drawn.params = {...drawn.params, ...g.map}; // the map keeps its own name: Map names are 1–60 characters, and the workflow name carries the Vega-Lite title
   } else {
@@ -266,14 +281,15 @@ for (const g of gallery) {
     chain.edges.push({id: 'to-chart', from: last, to: 'chart', port: 'records'});
   }
   const key = `${project}/w${workflows.length + 1}`;
-  const doc = {schema: 'fieldwork/workflow/1', name: `${g.title}: ${ASK[g.key] ?? g.workflow}`, nodes: chain.nodes, edges: chain.edges, projectId: project, workflowKey: key};
-  workflows.push({key, document: doc, gallery: g, figure: g.map ? g.at : 'chart'});
-  taken.push({workflow: doc.name, vegaLite: {example: g.key, title: g.title, url: `https://vega.github.io/vega-lite/examples/${g.key}.html`},
-    from: g.repo, commit: AT[g.repo], workflowTaken: g.workflow, stepsTaken: chain.nodes.length - g.steps.length - (g.map ? 0 : 1), stepsAdded: g.steps.map(s => s.params.label)});
+  const doc = {schema: 'fieldwork/workflow/1', name: g.network ? ASK[g.key] : `${g.title}: ${ASK[g.key] ?? g.workflow}`, nodes: chain.nodes, edges: chain.edges, projectId: project, workflowKey: key};
+  workflows.push({key, document: doc, gallery: g, figure: g.map || g.network ? g.at : 'chart'});
+  taken.push({workflow: doc.name, vegaLite: g.network ? null : {example: g.key, title: g.title, url: `https://vega.github.io/vega-lite/examples/${g.key}.html`},
+    from: g.repo, commit: AT[g.repo], workflowTaken: g.workflow, stepsTaken: chain.nodes.length - g.steps.length - (g.map || g.network ? 0 : 1), stepsAdded: g.steps.map(s => s.params.label)});
 }
 
 // EVERY WORKFLOW RUN before anything is written.
 for (const w of workflows) {
+  assignPayloadRefs(w.document); // as Fieldwork does when it saves: each held payload named by its digest
   syncProjectManifest(w.document, true);
   validateWorkflow(w.document);
   const areas = w.document.nodes.filter(n => n.type === 'study_area').map(n => n.id);
@@ -285,13 +301,15 @@ for (const w of workflows) {
   console.log(`ran: ${w.document.name}`);
 }
 
-const bundle = {schema: 'fieldwork/project-document/1', exportedAt: '2026-12-06T00:00:00.000Z', project: {schema: 'fieldwork/project/2', id: project,
+// Written by Fieldwork's own project export, so a payload two workflows share, the open-access literature search, is kept
+// once by its digest rather than in each workflow.
+const bundle = {...projectDocument({schema: 'fieldwork/project/2', id: project,
   name: 'Vega-Lite’s gallery, from the worked examples', subject: 'Vega-Lite’s example gallery reproduced with Fieldwork’s Chart, from the worked examples’ own data and steps',
   // WRITING TOWARDS A GALLERY (the practitioner, 2026-12-06: "It does not look like a gallery. Looks like a publication."):
   // with no target named, Draft opened as a publication.
   targets: ['gallery'],
   workflows: workflows.map(w => w.key), createdAt: '2026-12-06T00:00:00.000Z', changedAt: '2026-12-06T00:00:00.000Z',
-  ...(dictionaries.length ? {dictionaries} : {})}, workflows: workflows.map(({key, document}) => ({key, document}))};
+  ...(dictionaries.length ? {dictionaries} : {})}, workflows.map(({key, document}) => ({key, document}))), exportedAt: '2026-12-06T00:00:00.000Z'};
 const gz = gzipSync(JSON.stringify(bundle));
 writeFileSync(join(root, 'fieldwork-project.json.gz'), gz);
 writeFileSync(join(root, 'sources.json'), JSON.stringify({
