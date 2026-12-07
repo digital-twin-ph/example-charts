@@ -3,6 +3,10 @@ Vega-Lite’s gallery, from the worked examples
 The workflows in fieldwork-project.json.gz carry data from Fieldwork's worked examples. Each keeps its example's terms.
 This repository's own files (scripts, README, sources.json, provenance.json) are CC0-1.0; see LICENSE.
 
+Since 2026-12-07 the project carries maps whose data includes databases under the Open Database License 1.0
+(OpenStreetMap and what is built from it), so fieldwork-project.json.gz is distributed under ODbL 1.0, as the street
+networks example's is. The terms below still apply to each example's own data within it.
+
 Snow's South London water supply study, 1854 (example-1855-cholera-south-london)
   John Snow, On the Mode of Communication of Cholera, 2nd edition, 1855: public domain. Tables VIII and XII as
   transcribed by that example, CC0-1.0.
@@ -10,12 +14,16 @@ Snow's South London water supply study, 1854 (example-1855-cholera-south-london)
 The Oswego church supper, 1940 (example-1940-oswego-church-supper)
   CDC Case Studies in Applied Epidemiology No. 401-303, which carries no copyright notice that was found; used as
   public domain, which is a reasonable reading and not a confirmed fact.
+  Its map: the church as one point from OpenStreetMap way 833073471, (c) OpenStreetMap contributors, ODbL 1.0; New York
+  State from the United States Census Bureau, MAF/TIGER Database, public domain.
 
 MERS in Korea, 2015 (example-2015-mers-korea)
   The R package outbreaks (reconverse), mers_korea_2015, compiled by ECDC's Epidemic Intelligence from public
   information. No licence is stated for the data; the package describes it as meant for teaching, and it is used here on
   that basis, attributed.
   Korea Disease Control and Prevention Agency, all 185 confirmed cases, data.go.kr 15155636, no restriction on use.
+  Its map: the hospitals' coordinates from OpenStreetMap (10), (c) OpenStreetMap contributors, ODbL 1.0, and Wikidata
+  (2), CC0 1.0; South Korea's provinces from geoBoundaries, from Natural Earth, public domain.
 
 Salmonella Braenderup and melons, Germany, 2021 (example-2021-salmonella-germany)
   Luczynska A, Dreesman J, Mertens E, Wollenweber M, Perriat D, Rosner B. Dataset for "Recruiting controls from an
@@ -32,3 +40,12 @@ Ebola, bats and mining: the literature, 2014 to 2024 (example-2026-drc-ebola)
 Vaccination coverage in Nigeria, 2005 and 2024 (example-2024-nigeria-immunization)
   WorldPop, Modelled vaccination coverage and zero-dose estimates for Nigeria, 2000-2024, version 1.0,
   doi:10.5258/SOTON/WP00880. CC-BY-4.0. Credit: WorldPop, University of Southampton.
+
+Street networks: three sources, and routes across a border (example-2026-drc-street-networks)
+  Its three maps: Bunia's streets by source, the landings across Lake Albert, and the Albert Nile.
+  OpenStreetMap, read from Geofabrik's extracts dated 2026-12-04: (c) OpenStreetMap contributors, ODbL 1.0
+  (openstreetmap.org/copyright). Overture Maps transportation, release 2026-11-18.0, ODbL 1.0
+  (docs.overturemaps.org/attribution). Microsoft RoadDetections, ODbL 1.0 (github.com/microsoft/RoadDetections).
+  Bunia's hospital from OpenStreetMap, ODbL 1.0. Boundaries from geoBoundaries: Uganda from OpenStreetMap via
+  Wambacher, ODbL 1.0; Bunia from the Referentiel Geographique Commun, OCHA DR Congo, CC BY 3.0 IGO. The landings'
+  places and the reports that name them are listed in that example's DATA-NOTES.md.

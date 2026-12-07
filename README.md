@@ -113,7 +113,8 @@ node scripts/build_project.mjs <Fieldwork, built> <the folder holding the exampl
 
 ## Terms
 
-The data in each workflow is its example's, under that example's terms: see `NOTICE.txt`. `LICENSE` (CC0) covers this
+The data in each workflow is its example's, under that example's terms: see `NOTICE.txt`. The maps carry databases under the
+Open Database License, so `fieldwork-project.json.gz` is distributed under ODbL 1.0. `LICENSE` (CC0) covers this
 repository's own files, not the data. Vega-Lite's gallery is named and linked, not copied: none of its data or
 specifications are here.
 
