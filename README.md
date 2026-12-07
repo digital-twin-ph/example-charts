@@ -3,11 +3,13 @@
 The [Vega-Lite example gallery](https://vega.github.io/vega-lite/examples/), drawn by
 [Fieldwork](https://github.com/fieldwork-app/fieldwork)'s Chart from the worked examples' own data. Each workflow is one
 gallery example, named after it and the question it answers. Open `fieldwork-project.json.gz` in Fieldwork and run it: the project writes towards a
-gallery, so its **Notes** tab shows every chart on one page, each numbered, captioned and naming the workflow it came from.
+gallery, so its **Notes** tab shows every chart and map on one page, each numbered, captioned and naming the workflow it
+came from.
 
 Fieldwork's [chart gallery inventory](https://github.com/fieldwork-app/fieldwork/blob/main/docs/audits/chart-gallery-inventory.md)
 marks 34 gallery examples that Chart draws, or draws after a step. **32 are here.** The other 2 are listed below,
-with 5 that were marked as drawn after a step and turned out to need a step Fieldwork does not have.
+with 5 that were marked as drawn after a step and turned out to need a step Fieldwork does not have. Six of the
+gallery's maps are here too, drawn by Map: see [Maps](#maps).
 
 Numbers 26 to 30 need Chart 0.29.0 (Fieldwork 0.219) or later: 26 and 27 draw a line across the chart, 28 shades the
 outbreak and the measles cluster the example seeded, and 29 and 30 draw a line through the values. An earlier Chart
@@ -52,6 +54,26 @@ named in the last column.
 | 31 | [Lookup](https://vega.github.io/vega-lite/examples/lookup.html) | [South London, 1854](https://github.com/digital-twin-ph/example-1855-cholera-south-london/tree/37fb5715df900711da75428105ef6c0234b1a5b0): How did cholera in 1854 compare with 1849? | — |
 | 32 | [Error Bars Showing Confidence Interval](https://vega.github.io/vega-lite/examples/layer_point_errorbar_ci.html) | [Salmonella in Germany, 2021](https://github.com/digital-twin-ph/example-2021-salmonella-germany/tree/10e03829a6b9a7efdb1dea3274f2e12a422a671a): Adjusted for age and sex, is Galia melon still the answer? | — |
 
+## Maps
+
+Vega-Lite's gallery draws maps too. Fieldwork draws them with Map, not Chart, so the inventory marks them Elsewhere.
+Each workflow here is a worked example's own map, copied with every step before it and not changed; the gallery
+example it stands for is the one whose form it shares. Number 38 needs Fieldwork 0.219 or later to run from
+the Notes tab's **Run workflows**: before it, a network built from a line layer was taken to be waiting for a
+download, and was skipped.
+
+| | Gallery example | Taken from |
+| --- | --- | --- |
+| 33 | [Choropleth of Unemployment Rate per County](https://vega.github.io/vega-lite/examples/geo_choropleth.html) | [Nigeria’s immunization coverage](https://github.com/digital-twin-ph/example-2024-nigeria-immunization/tree/e814f3dc79ae4835e7b190065ad4835d1542cf48): Where is DTP1 coverage lowest? |
+| 34 | [One Dot per Zipcode in the U.S.](https://vega.github.io/vega-lite/examples/geo_circle.html) | [MERS in South Korea, 2015](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7): Where were the cases in hospital? |
+| 35 | [One Dot per Airport in the U.S. Overlayed on Geoshape](https://vega.github.io/vega-lite/examples/geo_layer.html) | [Oswego, 1940](https://github.com/digital-twin-ph/example-1940-oswego-church-supper/tree/55d074c10d3181400b24d6db20719246d356c586): Where was the church supper? |
+| 36 | [Rules (line segments) Connecting SEA to every Airport Reachable via Direct Flights](https://vega.github.io/vega-lite/examples/geo_rule.html) | [Street networks](https://github.com/digital-twin-ph/example-2026-drc-street-networks/tree/d56025bae15a8c66ee50d5ec069d1aed6ae34b58): From Tchomia, Kasenyi and Mahagi Port, which Kikuube landing is nearest across the lake, and how far? |
+| 37 | [Three Choropleths Representing Disjoint Data from the Same Table](https://vega.github.io/vega-lite/examples/geo_repeat.html) | [Street networks](https://github.com/digital-twin-ph/example-2026-drc-street-networks/tree/d56025bae15a8c66ee50d5ec069d1aed6ae34b58): Which streets reach Bunia’s hospital on foot, by source? |
+| 38 | [Line between Airports in the U.S.](https://vega.github.io/vega-lite/examples/geo_line.html) | [Street networks](https://github.com/digital-twin-ph/example-2026-drc-street-networks/tree/d56025bae15a8c66ee50d5ec069d1aed6ae34b58): How far is Nimule from Pakwach along the Albert Nile? |
+
+Number 37 was to be the census example's Rwanda map, four sources side by side. Its steps read raster windows that
+the browser keeps, which the build here, run outside a browser, cannot, so Bunia's streets by source stand in.
+
 ## Not here yet
 
 Chart draws these; no worked example has the data for them yet:
@@ -77,7 +99,7 @@ Each one Chart or a step closes later is added here.
 
 | File | What it is |
 | --- | --- |
-| `fieldwork-project.json.gz` | The Fieldwork project: 32 workflows, one for each gallery example |
+| `fieldwork-project.json.gz` | The Fieldwork project: 38 workflows, one for each gallery example: 32 charts and 6 maps |
 | `sources.json` | Which gallery example each workflow reproduces, the worked example and commit its steps were taken from, and the steps added |
 | `scripts/build_project.mjs` | Builds the project from the examples at those commits with Fieldwork's own modules, and runs every workflow before writing |
 | `provenance.json` | What was run, when, and with which versions |

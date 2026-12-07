@@ -33,6 +33,7 @@ const AT = {
   'example-2021-salmonella-germany': '10e03829a6b9a7efdb1dea3274f2e12a422a671a',
   'example-2024-nigeria-immunization': 'e814f3dc79ae4835e7b190065ad4835d1542cf48',
   'example-2026-drc-ebola': '753f6c14e289209cd596e4d8a0f9873498873564',
+  'example-2026-drc-street-networks': 'd56025bae15a8c66ee50d5ec069d1aed6ae34b58',
   'example-2026-syndromic-surveillance': '9c09950378258992c7ee910047e6aca56b726b6b',
 };
 const read = new Map();
@@ -71,6 +72,9 @@ const node = (id, type, params) => ({id, type, x: 0, y: 0, params});
 const gallery = [];
 /** `steps` follow the example's step `at`, each reading the one before it; the chart reads the last. */
 const reproduce = (key, title, repo, workflow, at, chart, steps = []) => gallery.push({key, title, repo, workflow, at, chart, steps});
+/** A MAP FROM A WORKED EXAMPLE (the practitioner, 2026-12-07: "And let's include some of our maps from worked examples"):
+ *  the example's own map step `at` and every step it reads, as the example has them; `title` names the map. */
+const reproduceMap = (key, title, repo, workflow, at, settings = {}) => gallery.push({key, title, repo, workflow, at, map: settings, steps: []});
 
 // AUTHORED RULES that compute one column from two, as an example's own rules do.
 const compute = (label, fields, column, left, operator, right) => node('compute', 'apply_ruleset', {label,
@@ -81,7 +85,7 @@ const compute = (label, fields, column, left, operator, right) => node('compute'
 
 const SL = 'example-1855-cholera-south-london', OS = 'example-1940-oswego-church-supper', MERS = 'example-2015-mers-korea',
   SAL = 'example-2021-salmonella-germany', NG = 'example-2024-nigeria-immunization', EB = 'example-2026-drc-ebola',
-  SYN = 'example-2026-syndromic-surveillance';
+  SYN = 'example-2026-syndromic-surveillance', ST = 'example-2026-drc-street-networks';
 const RATE = ['How many died per 1,000 people in each sub-district?', 'mortality'];
 const XII = ['How did cholera in 1854 compare with 1849?', 'table-xii'];
 const KDCA = ['Who were the 185 cases KDCA confirmed?'];
@@ -186,6 +190,17 @@ reproduce('lookup', 'Lookup', SL, XII[0], 'select_rows-1793490592655', {copy: 'c
 reproduce('layer_point_errorbar_ci', 'Error Bars Showing Confidence Interval', SAL, 'Adjusted for age and sex, is Galia melon still the answer?', 'regression-1793810617601',
   {chartTitle: 'Galia melon and Salmonella Braenderup, odds ratios adjusted for age group and sex'});
 
+// Maps: the gallery's map examples, each a worked example's own map as Map draws it. Its Rwanda census map was the
+// first choice for geo_repeat; it reads raster windows from the browser's local storage, which this build, run in Node,
+// does not have, so Bunia's streets by source stand in (2026-12-07).
+reproduceMap('geo_choropleth', 'Choropleth of Unemployment Rate per County', NG, 'Where is DTP1 coverage lowest?', 'map_output-1793748678420');
+reproduceMap('geo_circle', 'One Dot per Zipcode in the U.S.', MERS, 'Where were the cases in hospital?', 'map_output-1794679906640');
+reproduceMap('geo_layer', 'One Dot per Airport in the U.S. Overlayed on Geoshape', OS, 'Where was the church supper?', 'map_output-1793643957690');
+reproduceMap('geo_rule', 'Rules (line segments) Connecting SEA to every Airport Reachable via Direct Flights', ST,
+  'From Tchomia, Kasenyi and Mahagi Port, which Kikuube landing is nearest across the lake, and how far?', 'map');
+reproduceMap('geo_repeat', 'Three Choropleths Representing Disjoint Data from the Same Table', ST, 'Which streets reach Bunia\'s hospital on foot, by source?', 'map');
+reproduceMap('geo_line', 'Line between Airports in the U.S.', ST, 'How far is Nimule from Pakwach along the Albert Nile?', 'map');
+
 // THE QUESTION EACH ANSWERS. A worked example's workflow is named for the question it answers (the practitioner,
 // 2026-11-15), so each is named for its gallery example and its question. Where none is given here, the chart answers
 // the question of the workflow its steps were taken from.
@@ -213,6 +228,12 @@ const ASK = {
   layer_falkensee: 'Did the seeded outbreak and measles cluster show in the daily visits?',
   layer_line_rolling_mean_point_raw: 'How did MERS onsets rise and fall, smoothed over a week?',
   layer_line_mean_point_raw: 'How many MERS cases fell ill on an average day of each week?',
+  geo_choropleth: 'Where is DTP1 coverage lowest?',
+  geo_circle: 'Where were the MERS cases in hospital?',
+  geo_layer: 'Where was the church supper?',
+  geo_rule: 'Which Kikuube landing is nearest across Lake Albert?',
+  geo_repeat: 'Which streets reach Bunia’s hospital on foot, by source?',
+  geo_line: 'How far is Nimule from Pakwach along the Albert Nile?',
 };
 
 // THE WORKFLOWS, one per gallery example: the example's steps, any added, and the chart named after the gallery example.
@@ -235,15 +256,20 @@ for (const g of gallery) {
     if (s.type === 'apply_ruleset') chain.edges[chain.edges.length - 1].port = 'projections';
     last = id;
   });
-  const {copy, ...own} = g.chart;
-  const params = {...(copy ? chain.chartOf(copy) : {}), ...own, label: g.title};
-  chain.nodes.push(node('chart', 'chart_output', params));
-  chain.edges.push({id: 'to-chart', from: last, to: 'chart', port: 'records'});
+  if (g.map) {
+    const drawn = chain.nodes.find(n => n.id === g.at);
+    drawn.params = {...drawn.params, ...g.map}; // the map keeps its own name: Map names are 1–60 characters, and the workflow name carries the Vega-Lite title
+  } else {
+    const {copy, ...own} = g.chart;
+    const params = {...(copy ? chain.chartOf(copy) : {}), ...own, label: g.title};
+    chain.nodes.push(node('chart', 'chart_output', params));
+    chain.edges.push({id: 'to-chart', from: last, to: 'chart', port: 'records'});
+  }
   const key = `${project}/w${workflows.length + 1}`;
   const doc = {schema: 'fieldwork/workflow/1', name: `${g.title}: ${ASK[g.key] ?? g.workflow}`, nodes: chain.nodes, edges: chain.edges, projectId: project, workflowKey: key};
-  workflows.push({key, document: doc, gallery: g});
+  workflows.push({key, document: doc, gallery: g, figure: g.map ? g.at : 'chart'});
   taken.push({workflow: doc.name, vegaLite: {example: g.key, title: g.title, url: `https://vega.github.io/vega-lite/examples/${g.key}.html`},
-    from: g.repo, commit: AT[g.repo], workflowTaken: g.workflow, stepsTaken: chain.nodes.length - g.steps.length - 1, stepsAdded: g.steps.map(s => s.params.label)});
+    from: g.repo, commit: AT[g.repo], workflowTaken: g.workflow, stepsTaken: chain.nodes.length - g.steps.length - (g.map ? 0 : 1), stepsAdded: g.steps.map(s => s.params.label)});
 }
 
 // EVERY WORKFLOW RUN before anything is written.
@@ -254,8 +280,8 @@ for (const w of workflows) {
   const run = await executeWorkflow(structuredClone(w.document),
     async () => areas.map(id => ({subject: `urn:fieldwork:area:${id}`, predicate: 'urn:fieldwork:readyForSpatialAnalysis', object: 'true'})));
   const failed = run.unfinished?.length ? run.unfinished.map(u => `${u.nodeId}: ${u.message}`).join('; ') : '';
-  const chart = run.outputs.find(o => o.nodeId === 'chart');
-  if (failed || !chart) throw new Error(`${w.document.name}: ${failed || 'no chart was drawn'}`);
+  const drawn = run.outputs.find(o => o.nodeId === w.figure);
+  if (failed || !drawn) throw new Error(`${w.document.name}: ${failed || 'nothing was drawn'}`);
   console.log(`ran: ${w.document.name}`);
 }
 

@@ -49,6 +49,13 @@
    "file": "fieldwork-project.json.gz",
    "sha256": "413157195b887deb9085e18186118d09476c5acea59c8155713f1f7c1d1c925a",
    "bytes": 459167
+  },
+  {
+   "repository": "https://github.com/digital-twin-ph/example-2026-drc-street-networks",
+   "commit": "d56025bae15a8c66ee50d5ec069d1aed6ae34b58",
+   "file": "fieldwork-project.json.gz",
+   "sha256": "9746667ec667551e6a4be45cde0847a16a19790cfd1f85accb88dd291ae89b5c",
+   "bytes": 46278483
   }
  ],
  "workflows": [
@@ -500,6 +507,84 @@
    "commit": "10e03829a6b9a7efdb1dea3274f2e12a422a671a",
    "workflowTaken": "Adjusted for age and sex, is Galia melon still the answer?",
    "stepsTaken": 3,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Choropleth of Unemployment Rate per County: Where is DTP1 coverage lowest?",
+   "vegaLite": {
+    "example": "geo_choropleth",
+    "title": "Choropleth of Unemployment Rate per County",
+    "url": "https://vega.github.io/vega-lite/examples/geo_choropleth.html"
+   },
+   "from": "example-2024-nigeria-immunization",
+   "commit": "e814f3dc79ae4835e7b190065ad4835d1542cf48",
+   "workflowTaken": "Where is DTP1 coverage lowest?",
+   "stepsTaken": 4,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "One Dot per Zipcode in the U.S.: Where were the MERS cases in hospital?",
+   "vegaLite": {
+    "example": "geo_circle",
+    "title": "One Dot per Zipcode in the U.S.",
+    "url": "https://vega.github.io/vega-lite/examples/geo_circle.html"
+   },
+   "from": "example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7",
+   "workflowTaken": "Where were the cases in hospital?",
+   "stepsTaken": 7,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "One Dot per Airport in the U.S. Overlayed on Geoshape: Where was the church supper?",
+   "vegaLite": {
+    "example": "geo_layer",
+    "title": "One Dot per Airport in the U.S. Overlayed on Geoshape",
+    "url": "https://vega.github.io/vega-lite/examples/geo_layer.html"
+   },
+   "from": "example-1940-oswego-church-supper",
+   "commit": "55d074c10d3181400b24d6db20719246d356c586",
+   "workflowTaken": "Where was the church supper?",
+   "stepsTaken": 3,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Rules (line segments) Connecting SEA to every Airport Reachable via Direct Flights: Which Kikuube landing is nearest across Lake Albert?",
+   "vegaLite": {
+    "example": "geo_rule",
+    "title": "Rules (line segments) Connecting SEA to every Airport Reachable via Direct Flights",
+    "url": "https://vega.github.io/vega-lite/examples/geo_rule.html"
+   },
+   "from": "example-2026-drc-street-networks",
+   "commit": "d56025bae15a8c66ee50d5ec069d1aed6ae34b58",
+   "workflowTaken": "From Tchomia, Kasenyi and Mahagi Port, which Kikuube landing is nearest across the lake, and how far?",
+   "stepsTaken": 5,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Three Choropleths Representing Disjoint Data from the Same Table: Which streets reach Bunia’s hospital on foot, by source?",
+   "vegaLite": {
+    "example": "geo_repeat",
+    "title": "Three Choropleths Representing Disjoint Data from the Same Table",
+    "url": "https://vega.github.io/vega-lite/examples/geo_repeat.html"
+   },
+   "from": "example-2026-drc-street-networks",
+   "commit": "d56025bae15a8c66ee50d5ec069d1aed6ae34b58",
+   "workflowTaken": "Which streets reach Bunia's hospital on foot, by source?",
+   "stepsTaken": 9,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Line between Airports in the U.S.: How far is Nimule from Pakwach along the Albert Nile?",
+   "vegaLite": {
+    "example": "geo_line",
+    "title": "Line between Airports in the U.S.",
+    "url": "https://vega.github.io/vega-lite/examples/geo_line.html"
+   },
+   "from": "example-2026-drc-street-networks",
+   "commit": "d56025bae15a8c66ee50d5ec069d1aed6ae34b58",
+   "workflowTaken": "How far is Nimule from Pakwach along the Albert Nile?",
+   "stepsTaken": 8,
    "stepsAdded": []
   }
  ]
