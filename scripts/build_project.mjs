@@ -169,6 +169,11 @@ reproduce('layer_precipitation_mean', 'Mean overlay over precipitation chart', S
   {level: {at: 'mean', label: ''}, chartTitle: 'Emergency department visits by week, with the weekly mean, January to June 2026'},
   [node('by-week', 'case_series', {label: 'Visits by week', source: 'table', dateField: 'date', dateKind: 'other', period: 'week', rowAsCase: true, caseId: 'visit_id'})]);
 
+reproduce('layer_falkensee', 'Line Chart with Highlighted Rectangles', SYN, ...DAILY,
+  {figure: 'series', panelsBy: 'syndrome', seriesMarks: {gastrointestinal: 'line', rash: 'line'},
+    periods: [{from: '2026-04-13', to: '2026-04-22', label: 'Seeded outbreak, North General'}, {from: '2026-05-04', to: '2026-05-24', label: 'Seeded measles cluster, Riverside'}],
+    chartTitle: 'Gastrointestinal and rash visits each day, with the seeded outbreak and measles cluster, January to June 2026'});
+
 // Other: shaped by a step first
 reproduce('lookup', 'Lookup', SL, XII[0], 'select_rows-1793490592655', {copy: 'chart_output-1793490594441'});
 reproduce('layer_point_errorbar_ci', 'Error Bars Showing Confidence Interval', SAL, 'Adjusted for age and sex, is Galia melon still the answer?', 'regression-1793810617601',
@@ -198,6 +203,7 @@ const ASK = {
   rect_lasagna: 'How many visits did each syndrome have each day?',
   layer_bar_annotations: 'In which weeks were more MERS cases reported than in the median week?',
   layer_precipitation_mean: 'Which weeks had more visits than the weekly mean?',
+  layer_falkensee: 'Did the seeded outbreak and measles cluster show in the daily visits?',
 };
 
 // THE WORKFLOWS, one per gallery example: the example's steps, any added, and the chart named after the gallery example.

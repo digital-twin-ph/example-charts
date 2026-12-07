@@ -434,6 +434,19 @@
    ]
   },
   {
+   "workflow": "Line Chart with Highlighted Rectangles: Did the seeded outbreak and measles cluster show in the daily visits?",
+   "vegaLite": {
+    "example": "layer_falkensee",
+    "title": "Line Chart with Highlighted Rectangles",
+    "url": "https://vega.github.io/vega-lite/examples/layer_falkensee.html"
+   },
+   "from": "example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "workflowTaken": "How do the methods differ?",
+   "stepsTaken": 3,
+   "stepsAdded": []
+  },
+  {
    "workflow": "Lookup: How did cholera in 1854 compare with 1849?",
    "vegaLite": {
     "example": "lookup",
