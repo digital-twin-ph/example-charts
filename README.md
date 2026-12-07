@@ -6,8 +6,8 @@ gallery example, named after it. Open `fieldwork-project.json.gz` in Fieldwork a
 gallery, so its **Notes** tab shows every chart on one page, each numbered, captioned and naming the workflow it came from.
 
 Fieldwork's [chart gallery inventory](https://github.com/fieldwork-app/fieldwork/blob/main/docs/audits/chart-gallery-inventory.md)
-marks 34 gallery examples that Chart draws, or draws after a step. **27 are here.** The other 7 are listed below with
-what stands in the way.
+marks 29 gallery examples that Chart draws, or draws after a step. **27 are here.** The other 2 are listed below,
+with 5 that were marked as drawn after a step and turned out to need a step Fieldwork does not have.
 
 Each workflow is a worked example's own steps, copied from that example at the commit named in `sources.json`, up to
 the table the chart needs. Where the example's table is not yet the gallery example's shape, a step is added after them,
@@ -45,6 +45,15 @@ named in the last column.
 
 ## Not here yet
 
+Chart draws these; no worked example has the data for them yet:
+
+| Gallery example | What stands in the way |
+| --- | --- |
+| [Line Chart with Confidence Interval Band](https://vega.github.io/vega-lite/examples/layer_line_errorband_ci.html) | the one worked example that draws it, the dengue lag-response, needs satellite steps that do not run here |
+| [Scatterplot with Null Values in Grey](https://vega.github.io/vega-lite/examples/point_invalid_color.html) | Chart draws it; no worked example's table has two columns of numbers and a third with empty cells to shade by |
+
+These need a step Fieldwork does not have, and are now gaps in the inventory:
+
 | Gallery example | What stands in the way |
 | --- | --- |
 | [Difference from Average](https://vega.github.io/vega-lite/examples/joinaggregate_mean_difference.html) | no step puts a group's mean beside each of its rows |
@@ -52,8 +61,6 @@ named in the last column.
 | [Residual Graph](https://vega.github.io/vega-lite/examples/joinaggregate_residual_graph.html) | Regression does not give each row's residual |
 | [Top-K Items](https://vega.github.io/vega-lite/examples/window_top_k.html) | no step keeps the first *n* rows by a value |
 | [Argmax](https://vega.github.io/vega-lite/examples/bar_argmax.html) | no step names the row with the largest value in each group |
-| [Line Chart with Confidence Interval Band](https://vega.github.io/vega-lite/examples/layer_line_errorband_ci.html) | the one worked example that draws it, the dengue lag-response, needs satellite steps that do not run here |
-| [Scatterplot with Null Values in Grey](https://vega.github.io/vega-lite/examples/point_invalid_color.html) | Chart draws it; no worked example's table has two columns of numbers and a third with empty cells to shade by |
 
 Each one Chart or a step closes later is added here.
 
