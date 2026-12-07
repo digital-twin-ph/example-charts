@@ -162,6 +162,13 @@ reproduce('rect_heatmap_weather', 'Annual Weather Heatmap', SYN, ...VISITS,
 reproduce('rect_lasagna', 'Lasagna Plot', SYN, ...DAILY,
   {figure: 'heatmap', points: {rows: 'syndrome', along: 'period'}, chartTitle: 'Visits each day, one row per syndrome, January to June 2026'});
 
+// Labels and annotation: a line across the chart (Chart 0.29.0)
+reproduce('layer_bar_annotations', 'Bar Chart Highlighting Values beyond a Threshold', MERS, KDCA[0], 'group_table-1794679912756',
+  {level: {at: 'median', label: '', markPast: true}, chartTitle: 'MERS cases by week of report, the weeks above the median coloured, South Korea, 2015'});
+reproduce('layer_precipitation_mean', 'Mean overlay over precipitation chart', SYN, ...VISITS,
+  {level: {at: 'mean', label: ''}, chartTitle: 'Emergency department visits by week, with the weekly mean, January to June 2026'},
+  [node('by-week', 'case_series', {label: 'Visits by week', source: 'table', dateField: 'date', dateKind: 'other', period: 'week', rowAsCase: true, caseId: 'visit_id'})]);
+
 // Other: shaped by a step first
 reproduce('lookup', 'Lookup', SL, XII[0], 'select_rows-1793490592655', {copy: 'chart_output-1793490594441'});
 reproduce('layer_point_errorbar_ci', 'Error Bars Showing Confidence Interval', SAL, 'Adjusted for age and sex, is Galia melon still the answer?', 'regression-1793810617601',
@@ -189,6 +196,8 @@ const ASK = {
   rect_heatmap: 'Which syndromes came to which facilities?',
   rect_heatmap_weather: 'How many visits did each facility have each day?',
   rect_lasagna: 'How many visits did each syndrome have each day?',
+  layer_bar_annotations: 'In which weeks were more MERS cases reported than in the median week?',
+  layer_precipitation_mean: 'Which weeks had more visits than the weekly mean?',
 };
 
 // THE WORKFLOWS, one per gallery example: the example's steps, any added, and the chart named after the gallery example.

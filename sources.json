@@ -406,6 +406,34 @@
    "stepsAdded": []
   },
   {
+   "workflow": "Bar Chart Highlighting Values beyond a Threshold: In which weeks were more MERS cases reported than in the median week?",
+   "vegaLite": {
+    "example": "layer_bar_annotations",
+    "title": "Bar Chart Highlighting Values beyond a Threshold",
+    "url": "https://vega.github.io/vega-lite/examples/layer_bar_annotations.html"
+   },
+   "from": "example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7",
+   "workflowTaken": "Who were the 185 cases KDCA confirmed?",
+   "stepsTaken": 2,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Mean overlay over precipitation chart: Which weeks had more visits than the weekly mean?",
+   "vegaLite": {
+    "example": "layer_precipitation_mean",
+    "title": "Mean overlay over precipitation chart",
+    "url": "https://vega.github.io/vega-lite/examples/layer_precipitation_mean.html"
+   },
+   "from": "example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "workflowTaken": "How do the methods differ?",
+   "stepsTaken": 2,
+   "stepsAdded": [
+    "Visits by week"
+   ]
+  },
+  {
    "workflow": "Lookup: How did cholera in 1854 compare with 1849?",
    "vegaLite": {
     "example": "lookup",
