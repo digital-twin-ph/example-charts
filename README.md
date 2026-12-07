@@ -2,7 +2,7 @@
 
 The [Vega-Lite example gallery](https://vega.github.io/vega-lite/examples/), drawn by
 [Fieldwork](https://github.com/fieldwork-app/fieldwork)'s Chart from the worked examples' own data. Each workflow is one
-gallery example, named after it. Open `fieldwork-project.json.gz` in Fieldwork and run it: the project writes towards a
+gallery example, named after it and the question it answers. Open `fieldwork-project.json.gz` in Fieldwork and run it: the project writes towards a
 gallery, so its **Notes** tab shows every chart on one page, each numbered, captioned and naming the workflow it came from.
 
 Fieldwork's [chart gallery inventory](https://github.com/fieldwork-app/fieldwork/blob/main/docs/audits/chart-gallery-inventory.md)

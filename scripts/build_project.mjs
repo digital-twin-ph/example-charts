@@ -35,15 +35,6 @@ const AT = {
   'example-2026-drc-ebola': '753f6c14e289209cd596e4d8a0f9873498873564',
   'example-2026-syndromic-surveillance': '9c09950378258992c7ee910047e6aca56b726b6b',
 };
-const NAMES = {
-  'example-1855-cholera-south-london': 'South London, 1854',
-  'example-1940-oswego-church-supper': 'Oswego, 1940',
-  'example-2015-mers-korea': 'MERS in South Korea, 2015',
-  'example-2021-salmonella-germany': 'Salmonella in Germany, 2021',
-  'example-2024-nigeria-immunization': 'Nigeria’s immunization coverage',
-  'example-2026-drc-ebola': 'Ebola, bats and mining',
-  'example-2026-syndromic-surveillance': 'syndromic surveillance, 2026',
-};
 const read = new Map();
 const bundleOf = repo => {
   const commit = AT[repo];
@@ -176,6 +167,30 @@ reproduce('lookup', 'Lookup', SL, XII[0], 'select_rows-1793490592655', {copy: 'c
 reproduce('layer_point_errorbar_ci', 'Error Bars Showing Confidence Interval', SAL, 'Adjusted for age and sex, is Galia melon still the answer?', 'regression-1793810617601',
   {chartTitle: 'Galia melon and Salmonella Braenderup, odds ratios adjusted for age group and sex'});
 
+// THE QUESTION EACH ANSWERS. A worked example's workflow is named for the question it answers (the practitioner,
+// 2026-11-15), so each is named for its gallery example and its question. Where none is given here, the chart answers
+// the question of the workflow its steps were taken from.
+const ASK = {
+  bar: 'How many MERS cases were reported each week?',
+  bar_negative: 'Where did cholera deaths rise or fall from 1849 to 1854?',
+  bar_binned_data: 'How old were the MERS cases?',
+  bar_percent_of_total: 'Where did each MERS transmission happen?',
+  bar_diverging_stack_population_pyramid: 'Who came to the emergency departments, by age and sex?',
+  concat_population_pyramid: 'Who were the cases, by age and sex?',
+  trellis_bar: 'Were the cases older or younger than the controls?',
+  point_2d: 'Did DTP1 coverage rise from 2005 to 2024 in each LGA?',
+  circle: 'Did DTP1 coverage rise from 2014 to 2024 in each LGA?',
+  tick_strip: 'How spread out were each facility’s daily visits?',
+  line: 'How many works on Ebola, bats and mining were published each year?',
+  line_overlay: 'How many MERS cases fell ill each day?',
+  line_overlay_stroked: 'How many visits were there each week?',
+  repeat_layer: 'How did each syndrome’s visits change week by week?',
+  line_color_halo: 'When did each generation of MERS cases fall ill?',
+  rect_heatmap: 'Which syndromes came to which facilities?',
+  rect_heatmap_weather: 'How many visits did each facility have each day?',
+  rect_lasagna: 'How many visits did each syndrome have each day?',
+};
+
 // THE WORKFLOWS, one per gallery example: the example's steps, any added, and the chart named after the gallery example.
 const project = 'charts-from-the-worked-examples';
 const workflows = [], taken = [], dictionaries = [], seen = new Set();
@@ -201,7 +216,7 @@ for (const g of gallery) {
   chain.nodes.push(node('chart', 'chart_output', params));
   chain.edges.push({id: 'to-chart', from: last, to: 'chart', port: 'records'});
   const key = `${project}/w${workflows.length + 1}`;
-  const doc = {schema: 'fieldwork/workflow/1', name: `${g.title}, from ${NAMES[g.repo]}`, nodes: chain.nodes, edges: chain.edges, projectId: project, workflowKey: key};
+  const doc = {schema: 'fieldwork/workflow/1', name: `${g.title}: ${ASK[g.key] ?? g.workflow}`, nodes: chain.nodes, edges: chain.edges, projectId: project, workflowKey: key};
   workflows.push({key, document: doc, gallery: g});
   taken.push({workflow: doc.name, vegaLite: {example: g.key, title: g.title, url: `https://vega.github.io/vega-lite/examples/${g.key}.html`},
     from: g.repo, commit: AT[g.repo], workflowTaken: g.workflow, stepsTaken: chain.nodes.length - g.steps.length - 1, stepsAdded: g.steps.map(s => s.params.label)});

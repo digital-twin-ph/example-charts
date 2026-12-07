@@ -9,7 +9,7 @@
   },
   "built": "2026-12-06",
   "file": "fieldwork-project.json.gz",
-  "sha256": "b8ab1d97f7a7cbfffe9b9657f66b1ceebb685e072b5de7da0f4b3839b683e3fa",
+  "sha256": "c0387225184aa68f3decc57ea93718cb2427737a4a6a3198f45dbcf8540c0aa8",
   "sources": "sources.json",
   "run": "Every workflow run with Fieldwork's own modules before the project was written: 27 of 27 finished."
  },

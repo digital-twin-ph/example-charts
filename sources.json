@@ -53,7 +53,7 @@
  ],
  "workflows": [
   {
-   "workflow": "Simple Bar Chart, from MERS in South Korea, 2015",
+   "workflow": "Simple Bar Chart: How many MERS cases were reported each week?",
    "vegaLite": {
     "example": "bar",
     "title": "Simple Bar Chart",
@@ -66,7 +66,7 @@
    "stepsAdded": []
   },
   {
-   "workflow": "Aggregate Bar Chart, from Salmonella in Germany, 2021",
+   "workflow": "Aggregate Bar Chart: Where did the cases live?",
    "vegaLite": {
     "example": "bar_aggregate",
     "title": "Aggregate Bar Chart",
@@ -79,7 +79,7 @@
    "stepsAdded": []
   },
   {
-   "workflow": "Aggregate Bar Chart (Sorted), from South London, 1854",
+   "workflow": "Aggregate Bar Chart (Sorted): How many died per 1,000 people in each sub-district?",
    "vegaLite": {
     "example": "bar_aggregate_sort_by_encoding",
     "title": "Aggregate Bar Chart (Sorted)",
@@ -92,7 +92,7 @@
    "stepsAdded": []
   },
   {
-   "workflow": "Stacked Bar Chart, from MERS in South Korea, 2015",
+   "workflow": "Stacked Bar Chart: Did it come in waves?",
    "vegaLite": {
     "example": "stacked_bar_weather",
     "title": "Stacked Bar Chart",
@@ -105,7 +105,7 @@
    "stepsAdded": []
   },
   {
-   "workflow": "Bar Chart with bars centered on time ticks, from Oswego, 1940",
+   "workflow": "Bar Chart with bars centered on time ticks: When did they fall ill?",
    "vegaLite": {
     "example": "bar_month_temporal_band_center",
     "title": "Bar Chart with bars centered on time ticks",
@@ -118,7 +118,7 @@
    "stepsAdded": []
   },
   {
-   "workflow": "Bar Chart with Negative Values, from South London, 1854",
+   "workflow": "Bar Chart with Negative Values: Where did cholera deaths rise or fall from 1849 to 1854?",
    "vegaLite": {
     "example": "bar_negative",
     "title": "Bar Chart with Negative Values",
@@ -134,7 +134,7 @@
    ]
   },
   {
-   "workflow": "Bar Chart from binned data, from MERS in South Korea, 2015",
+   "workflow": "Bar Chart from binned data: How old were the MERS cases?",
    "vegaLite": {
     "example": "bar_binned_data",
     "title": "Bar Chart from binned data",
@@ -149,7 +149,7 @@
    ]
   },
   {
-   "workflow": "Percentage of Total, from MERS in South Korea, 2015",
+   "workflow": "Percentage of Total: Where did each MERS transmission happen?",
    "vegaLite": {
     "example": "bar_percent_of_total",
     "title": "Percentage of Total",
@@ -165,7 +165,7 @@
    ]
   },
   {
-   "workflow": "Population Pyramid (diverging stack), from syndromic surveillance, 2026",
+   "workflow": "Population Pyramid (diverging stack): Who came to the emergency departments, by age and sex?",
    "vegaLite": {
     "example": "bar_diverging_stack_population_pyramid",
     "title": "Population Pyramid (diverging stack)",
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "workflow": "Population Pyramid (concatenated), from Salmonella in Germany, 2021",
+   "workflow": "Population Pyramid (concatenated): Who were the cases, by age and sex?",
    "vegaLite": {
     "example": "concat_population_pyramid",
     "title": "Population Pyramid (concatenated)",
@@ -197,7 +197,7 @@
    ]
   },
   {
-   "workflow": "Trellis Bar Chart, from Salmonella in Germany, 2021",
+   "workflow": "Trellis Bar Chart: Were the cases older or younger than the controls?",
    "vegaLite": {
     "example": "trellis_bar",
     "title": "Trellis Bar Chart",
@@ -212,7 +212,7 @@
    ]
   },
   {
-   "workflow": "Scatterplot, from Nigeria’s immunization coverage",
+   "workflow": "Scatterplot: Did DTP1 coverage rise from 2005 to 2024 in each LGA?",
    "vegaLite": {
     "example": "point_2d",
     "title": "Scatterplot",
@@ -225,7 +225,7 @@
    "stepsAdded": []
   },
   {
-   "workflow": "Filled Circles, from Nigeria’s immunization coverage",
+   "workflow": "Filled Circles: Did DTP1 coverage rise from 2014 to 2024 in each LGA?",
    "vegaLite": {
     "example": "circle",
     "title": "Filled Circles",
@@ -238,7 +238,7 @@
    "stepsAdded": []
   },
   {
-   "workflow": "Strip Plot, from syndromic surveillance, 2026",
+   "workflow": "Strip Plot: How spread out were each facility’s daily visits?",
    "vegaLite": {
     "example": "tick_strip",
     "title": "Strip Plot",
@@ -253,7 +253,7 @@
    ]
   },
   {
-   "workflow": "Line Chart, from Ebola, bats and mining",
+   "workflow": "Line Chart: How many works on Ebola, bats and mining were published each year?",
    "vegaLite": {
     "example": "line",
     "title": "Line Chart",
@@ -266,7 +266,7 @@
    "stepsAdded": []
   },
   {
-   "workflow": "Line Chart with Point Markers, from MERS in South Korea, 2015",
+   "workflow": "Line Chart with Point Markers: How many MERS cases fell ill each day?",
    "vegaLite": {
     "example": "line_overlay",
     "title": "Line Chart with Point Markers",
@@ -281,7 +281,7 @@
    ]
   },
   {
-   "workflow": "Line Chart with Stroked Point Markers, from syndromic surveillance, 2026",
+   "workflow": "Line Chart with Stroked Point Markers: How many visits were there each week?",
    "vegaLite": {
     "example": "line_overlay_stroked",
     "title": "Line Chart with Stroked Point Markers",
@@ -296,7 +296,7 @@
    ]
   },
   {
-   "workflow": "Multi Series Line Chart, from syndromic surveillance, 2026",
+   "workflow": "Multi Series Line Chart: Was there an unusual rise in any syndrome?",
    "vegaLite": {
     "example": "line_color",
     "title": "Multi Series Line Chart",
@@ -309,7 +309,7 @@
    "stepsAdded": []
   },
   {
-   "workflow": "Multi Series Line Chart with Repeat Operator, from syndromic surveillance, 2026",
+   "workflow": "Multi Series Line Chart with Repeat Operator: How did each syndrome’s visits change week by week?",
    "vegaLite": {
     "example": "repeat_layer",
     "title": "Multi Series Line Chart with Repeat Operator",
@@ -324,7 +324,7 @@
    ]
   },
   {
-   "workflow": "Multi Series Line Chart with Halo Stroke, from MERS in South Korea, 2015",
+   "workflow": "Multi Series Line Chart with Halo Stroke: When did each generation of MERS cases fall ill?",
    "vegaLite": {
     "example": "line_color_halo",
     "title": "Multi Series Line Chart with Halo Stroke",
@@ -337,7 +337,7 @@
    "stepsAdded": []
   },
   {
-   "workflow": "Line Chart with Markers and Invalid Values, from syndromic surveillance, 2026",
+   "workflow": "Line Chart with Markers and Invalid Values: How do the methods differ?",
    "vegaLite": {
     "example": "line_skip_invalid_mid_overlay",
     "title": "Line Chart with Markers and Invalid Values",
@@ -350,7 +350,7 @@
    "stepsAdded": []
   },
   {
-   "workflow": "Line Chart with Varying Stroke Dash, from syndromic surveillance, 2026",
+   "workflow": "Line Chart with Varying Stroke Dash: How do the methods differ?",
    "vegaLite": {
     "example": "line_strokedash",
     "title": "Line Chart with Varying Stroke Dash",
@@ -363,7 +363,7 @@
    "stepsAdded": []
   },
   {
-   "workflow": "Table Heatmap, from syndromic surveillance, 2026",
+   "workflow": "Table Heatmap: Which syndromes came to which facilities?",
    "vegaLite": {
     "example": "rect_heatmap",
     "title": "Table Heatmap",
@@ -378,7 +378,7 @@
    ]
   },
   {
-   "workflow": "Annual Weather Heatmap, from syndromic surveillance, 2026",
+   "workflow": "Annual Weather Heatmap: How many visits did each facility have each day?",
    "vegaLite": {
     "example": "rect_heatmap_weather",
     "title": "Annual Weather Heatmap",
@@ -393,7 +393,7 @@
    ]
   },
   {
-   "workflow": "Lasagna Plot, from syndromic surveillance, 2026",
+   "workflow": "Lasagna Plot: How many visits did each syndrome have each day?",
    "vegaLite": {
     "example": "rect_lasagna",
     "title": "Lasagna Plot",
@@ -406,7 +406,7 @@
    "stepsAdded": []
   },
   {
-   "workflow": "Lookup, from South London, 1854",
+   "workflow": "Lookup: How did cholera in 1854 compare with 1849?",
    "vegaLite": {
     "example": "lookup",
     "title": "Lookup",
@@ -419,7 +419,7 @@
    "stepsAdded": []
   },
   {
-   "workflow": "Error Bars Showing Confidence Interval, from Salmonella in Germany, 2021",
+   "workflow": "Error Bars Showing Confidence Interval: Adjusted for age and sex, is Galia melon still the answer?",
    "vegaLite": {
     "example": "layer_point_errorbar_ci",
     "title": "Error Bars Showing Confidence Interval",
