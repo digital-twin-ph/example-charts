@@ -1,6 +1,20 @@
 {
- "what": "Where each workflow of fieldwork-project.json.gz came from: taken from an example at a commit, or built here on a table taken from one.",
+ "what": "Which Vega-Lite gallery example each workflow of fieldwork-project.json.gz reproduces, and the worked example its steps were taken from, at a commit.",
  "examples": [
+  {
+   "repository": "https://github.com/digital-twin-ph/example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7",
+   "file": "fieldwork-project.json.gz",
+   "sha256": "7909146840bd5319db24c2196ad5309862283a349ce4143418308712e358c9a1",
+   "bytes": 156872
+  },
+  {
+   "repository": "https://github.com/digital-twin-ph/example-2021-salmonella-germany",
+   "commit": "10e03829a6b9a7efdb1dea3274f2e12a422a671a",
+   "file": "fieldwork-project.json.gz",
+   "sha256": "6812d42f2b7f22a70283769c9beee4dbc92dfe78543ee32c3448fd8d0af6454d",
+   "bytes": 462280
+  },
   {
    "repository": "https://github.com/digital-twin-ph/example-1855-cholera-south-london",
    "commit": "37fb5715df900711da75428105ef6c0234b1a5b0",
@@ -16,13 +30,6 @@
    "bytes": 36451
   },
   {
-   "repository": "https://github.com/digital-twin-ph/example-2015-mers-korea",
-   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7",
-   "file": "fieldwork-project.json.gz",
-   "sha256": "7909146840bd5319db24c2196ad5309862283a349ce4143418308712e358c9a1",
-   "bytes": 156872
-  },
-  {
    "repository": "https://github.com/digital-twin-ph/example-2026-syndromic-surveillance",
    "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
    "file": "fieldwork-project.json.gz",
@@ -30,11 +37,11 @@
    "bytes": 2314356
   },
   {
-   "repository": "https://github.com/digital-twin-ph/example-2019-sierra-leone-measles",
-   "commit": "00fdcc2115c13b23eb3cf0e470d092b0c68ef26b",
+   "repository": "https://github.com/digital-twin-ph/example-2024-nigeria-immunization",
+   "commit": "e814f3dc79ae4835e7b190065ad4835d1542cf48",
    "file": "fieldwork-project.json.gz",
-   "sha256": "5052262a9d7d44f36adadfdf67fe9e714ba0e6b63fe3b77be1a28e7673a1f0f5",
-   "bytes": 827282
+   "sha256": "88223a18775d18a785b9727da6c01ab7d1063998eda9597ac3c818679343b399",
+   "bytes": 8275260
   },
   {
    "repository": "https://github.com/digital-twin-ph/example-2026-drc-ebola",
@@ -42,108 +49,387 @@
    "file": "fieldwork-project.json.gz",
    "sha256": "413157195b887deb9085e18186118d09476c5acea59c8155713f1f7c1d1c925a",
    "bytes": 459167
-  },
-  {
-   "repository": "https://github.com/digital-twin-ph/example-2024-nigeria-immunization",
-   "commit": "e814f3dc79ae4835e7b190065ad4835d1542cf48",
-   "file": "fieldwork-project.json.gz",
-   "sha256": "88223a18775d18a785b9727da6c01ab7d1063998eda9597ac3c818679343b399",
-   "bytes": 8275260
   }
  ],
  "workflows": [
   {
-   "workflow": "How many died per 1,000 people in each sub-district?",
-   "from": "example-1855-cholera-south-london",
-   "commit": "37fb5715df900711da75428105ef6c0234b1a5b0"
+   "workflow": "Simple Bar Chart, from MERS in South Korea, 2015",
+   "vegaLite": {
+    "example": "bar",
+    "title": "Simple Bar Chart",
+    "url": "https://vega.github.io/vega-lite/examples/bar.html"
+   },
+   "from": "example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7",
+   "workflowTaken": "Who were the 185 cases KDCA confirmed?",
+   "stepsTaken": 2,
+   "stepsAdded": []
   },
   {
-   "workflow": "How did cholera in 1854 compare with 1849?",
-   "from": "example-1855-cholera-south-london",
-   "commit": "37fb5715df900711da75428105ef6c0234b1a5b0"
+   "workflow": "Aggregate Bar Chart, from Salmonella in Germany, 2021",
+   "vegaLite": {
+    "example": "bar_aggregate",
+    "title": "Aggregate Bar Chart",
+    "url": "https://vega.github.io/vega-lite/examples/bar_aggregate.html"
+   },
+   "from": "example-2021-salmonella-germany",
+   "commit": "10e03829a6b9a7efdb1dea3274f2e12a422a671a",
+   "workflowTaken": "Where did the cases live?",
+   "stepsTaken": 6,
+   "stepsAdded": []
   },
   {
-   "workflow": "When did they fall ill?",
+   "workflow": "Aggregate Bar Chart (Sorted), from South London, 1854",
+   "vegaLite": {
+    "example": "bar_aggregate_sort_by_encoding",
+    "title": "Aggregate Bar Chart (Sorted)",
+    "url": "https://vega.github.io/vega-lite/examples/bar_aggregate_sort_by_encoding.html"
+   },
+   "from": "example-1855-cholera-south-london",
+   "commit": "37fb5715df900711da75428105ef6c0234b1a5b0",
+   "workflowTaken": "How many died per 1,000 people in each sub-district?",
+   "stepsTaken": 2,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Stacked Bar Chart, from MERS in South Korea, 2015",
+   "vegaLite": {
+    "example": "stacked_bar_weather",
+    "title": "Stacked Bar Chart",
+    "url": "https://vega.github.io/vega-lite/examples/stacked_bar_weather.html"
+   },
+   "from": "example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7",
+   "workflowTaken": "Did it come in waves?",
+   "stepsTaken": 5,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Bar Chart with bars centered on time ticks, from Oswego, 1940",
+   "vegaLite": {
+    "example": "bar_month_temporal_band_center",
+    "title": "Bar Chart with bars centered on time ticks",
+    "url": "https://vega.github.io/vega-lite/examples/bar_month_temporal_band_center.html"
+   },
    "from": "example-1940-oswego-church-supper",
-   "commit": "55d074c10d3181400b24d6db20719246d356c586"
+   "commit": "55d074c10d3181400b24d6db20719246d356c586",
+   "workflowTaken": "When did they fall ill?",
+   "stepsTaken": 3,
+   "stepsAdded": []
   },
   {
-   "workflow": "Who infected whom, and where?",
+   "workflow": "Bar Chart with Negative Values, from South London, 1854",
+   "vegaLite": {
+    "example": "bar_negative",
+    "title": "Bar Chart with Negative Values",
+    "url": "https://vega.github.io/vega-lite/examples/bar_negative.html"
+   },
+   "from": "example-1855-cholera-south-london",
+   "commit": "37fb5715df900711da75428105ef6c0234b1a5b0",
+   "workflowTaken": "How did cholera in 1854 compare with 1849?",
+   "stepsTaken": 1,
+   "stepsAdded": [
+    "1854 less 1849",
+    "The change alone"
+   ]
+  },
+  {
+   "workflow": "Bar Chart from binned data, from MERS in South Korea, 2015",
+   "vegaLite": {
+    "example": "bar_binned_data",
+    "title": "Bar Chart from binned data",
+    "url": "https://vega.github.io/vega-lite/examples/bar_binned_data.html"
+   },
    "from": "example-2015-mers-korea",
-   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7"
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7",
+   "workflowTaken": "How deadly was it, and for whom?",
+   "stepsTaken": 1,
+   "stepsAdded": [
+    "Cases by age class"
+   ]
   },
   {
-   "workflow": "Who were the 185 cases KDCA confirmed?",
+   "workflow": "Percentage of Total, from MERS in South Korea, 2015",
+   "vegaLite": {
+    "example": "bar_percent_of_total",
+    "title": "Percentage of Total",
+    "url": "https://vega.github.io/vega-lite/examples/bar_percent_of_total.html"
+   },
    "from": "example-2015-mers-korea",
-   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7"
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7",
+   "workflowTaken": "Who infected whom, and where?",
+   "stepsTaken": 1,
+   "stepsAdded": [
+    "Links by setting, % of all",
+    "The shares"
+   ]
   },
   {
-   "workflow": "How many did each case infect?",
-   "from": "example-2015-mers-korea",
-   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7"
-  },
-  {
-   "workflow": "Did it come in waves?",
-   "from": "example-2015-mers-korea",
-   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7"
-  },
-  {
-   "workflow": "Was there an unusual rise in any syndrome?",
+   "workflow": "Population Pyramid (diverging stack), from syndromic surveillance, 2026",
+   "vegaLite": {
+    "example": "bar_diverging_stack_population_pyramid",
+    "title": "Population Pyramid (diverging stack)",
+    "url": "https://vega.github.io/vega-lite/examples/bar_diverging_stack_population_pyramid.html"
+   },
    "from": "example-2026-syndromic-surveillance",
-   "commit": "9c09950378258992c7ee910047e6aca56b726b6b"
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "workflowTaken": "How do the methods differ?",
+   "stepsTaken": 2,
+   "stepsAdded": [
+    "Visits by age group and sex"
+   ]
   },
   {
-   "workflow": "How do the methods differ?",
+   "workflow": "Population Pyramid (concatenated), from Salmonella in Germany, 2021",
+   "vegaLite": {
+    "example": "concat_population_pyramid",
+    "title": "Population Pyramid (concatenated)",
+    "url": "https://vega.github.io/vega-lite/examples/concat_population_pyramid.html"
+   },
+   "from": "example-2021-salmonella-germany",
+   "commit": "10e03829a6b9a7efdb1dea3274f2e12a422a671a",
+   "workflowTaken": "Who were the cases?",
+   "stepsTaken": 2,
+   "stepsAdded": [
+    "The cases",
+    "Sex recorded",
+    "Cases by age group and sex"
+   ]
+  },
+  {
+   "workflow": "Trellis Bar Chart, from Salmonella in Germany, 2021",
+   "vegaLite": {
+    "example": "trellis_bar",
+    "title": "Trellis Bar Chart",
+    "url": "https://vega.github.io/vega-lite/examples/trellis_bar.html"
+   },
+   "from": "example-2021-salmonella-germany",
+   "commit": "10e03829a6b9a7efdb1dea3274f2e12a422a671a",
+   "workflowTaken": "Who were the cases?",
+   "stepsTaken": 3,
+   "stepsAdded": [
+    "The shares"
+   ]
+  },
+  {
+   "workflow": "Scatterplot, from Nigeria’s immunization coverage",
+   "vegaLite": {
+    "example": "point_2d",
+    "title": "Scatterplot",
+    "url": "https://vega.github.io/vega-lite/examples/point_2d.html"
+   },
+   "from": "example-2024-nigeria-immunization",
+   "commit": "e814f3dc79ae4835e7b190065ad4835d1542cf48",
+   "workflowTaken": "What changed from 2005 to 2024?",
+   "stepsTaken": 1,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Filled Circles, from Nigeria’s immunization coverage",
+   "vegaLite": {
+    "example": "circle",
+    "title": "Filled Circles",
+    "url": "https://vega.github.io/vega-lite/examples/circle.html"
+   },
+   "from": "example-2024-nigeria-immunization",
+   "commit": "e814f3dc79ae4835e7b190065ad4835d1542cf48",
+   "workflowTaken": "What changed from 2005 to 2024?",
+   "stepsTaken": 1,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Strip Plot, from syndromic surveillance, 2026",
+   "vegaLite": {
+    "example": "tick_strip",
+    "title": "Strip Plot",
+    "url": "https://vega.github.io/vega-lite/examples/tick_strip.html"
+   },
    "from": "example-2026-syndromic-surveillance",
-   "commit": "9c09950378258992c7ee910047e6aca56b726b6b"
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "workflowTaken": "How do the methods differ?",
+   "stepsTaken": 2,
+   "stepsAdded": [
+    "Visits by day and facility"
+   ]
   },
   {
-   "workflow": "Which districts had cases, and when?",
-   "from": "example-2019-sierra-leone-measles",
-   "commit": "00fdcc2115c13b23eb3cf0e470d092b0c68ef26b"
-  },
-  {
-   "workflow": "What has been published on Ebola, bats and mining, where, and when?",
+   "workflow": "Line Chart, from Ebola, bats and mining",
+   "vegaLite": {
+    "example": "line",
+    "title": "Line Chart",
+    "url": "https://vega.github.io/vega-lite/examples/line.html"
+   },
    "from": "example-2026-drc-ebola",
-   "commit": "753f6c14e289209cd596e4d8a0f9873498873564"
+   "commit": "753f6c14e289209cd596e4d8a0f9873498873564",
+   "workflowTaken": "What has been published on Ebola, bats and mining, where, and when?",
+   "stepsTaken": 4,
+   "stepsAdded": []
   },
   {
-   "workflow": "Who came to the emergency departments, by age and sex?",
-   "built": true,
-   "table": {
-    "from": "example-2026-syndromic-surveillance",
-    "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
-    "workflow": "How do the methods differ?"
-   }
+   "workflow": "Line Chart with Point Markers, from MERS in South Korea, 2015",
+   "vegaLite": {
+    "example": "line_overlay",
+    "title": "Line Chart with Point Markers",
+    "url": "https://vega.github.io/vega-lite/examples/line_overlay.html"
+   },
+   "from": "example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7",
+   "workflowTaken": "Did it come in waves?",
+   "stepsTaken": 1,
+   "stepsAdded": [
+    "Cases by day of onset"
+   ]
   },
   {
-   "workflow": "How many visits did each facility have a day?",
-   "built": true,
-   "table": {
-    "from": "example-2026-syndromic-surveillance",
-    "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
-    "workflow": "How do the methods differ?"
-   }
+   "workflow": "Line Chart with Stroked Point Markers, from syndromic surveillance, 2026",
+   "vegaLite": {
+    "example": "line_overlay_stroked",
+    "title": "Line Chart with Stroked Point Markers",
+    "url": "https://vega.github.io/vega-lite/examples/line_overlay_stroked.html"
+   },
+   "from": "example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "workflowTaken": "How do the methods differ?",
+   "stepsTaken": 2,
+   "stepsAdded": [
+    "Visits by week"
+   ]
   },
   {
-   "workflow": "Did DTP1 coverage rise from 2005 to 2024 in each LGA?",
-   "built": true,
-   "table": {
-    "from": "example-2024-nigeria-immunization",
-    "commit": "e814f3dc79ae4835e7b190065ad4835d1542cf48",
-    "workflow": "What changed from 2005 to 2024?"
-   }
+   "workflow": "Multi Series Line Chart, from syndromic surveillance, 2026",
+   "vegaLite": {
+    "example": "line_color",
+    "title": "Multi Series Line Chart",
+    "url": "https://vega.github.io/vega-lite/examples/line_color.html"
+   },
+   "from": "example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "workflowTaken": "Was there an unusual rise in any syndrome?",
+   "stepsTaken": 3,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Multi Series Line Chart with Repeat Operator, from syndromic surveillance, 2026",
+   "vegaLite": {
+    "example": "repeat_layer",
+    "title": "Multi Series Line Chart with Repeat Operator",
+    "url": "https://vega.github.io/vega-lite/examples/repeat_layer.html"
+   },
+   "from": "example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "workflowTaken": "How do the methods differ?",
+   "stepsTaken": 2,
+   "stepsAdded": [
+    "Visits by week and syndrome"
+   ]
+  },
+  {
+   "workflow": "Multi Series Line Chart with Halo Stroke, from MERS in South Korea, 2015",
+   "vegaLite": {
+    "example": "line_color_halo",
+    "title": "Multi Series Line Chart with Halo Stroke",
+    "url": "https://vega.github.io/vega-lite/examples/line_color_halo.html"
+   },
+   "from": "example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7",
+   "workflowTaken": "Did it come in waves?",
+   "stepsTaken": 5,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Line Chart with Markers and Invalid Values, from syndromic surveillance, 2026",
+   "vegaLite": {
+    "example": "line_skip_invalid_mid_overlay",
+    "title": "Line Chart with Markers and Invalid Values",
+    "url": "https://vega.github.io/vega-lite/examples/line_skip_invalid_mid_overlay.html"
+   },
+   "from": "example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "workflowTaken": "How do the methods differ?",
+   "stepsTaken": 5,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Line Chart with Varying Stroke Dash, from syndromic surveillance, 2026",
+   "vegaLite": {
+    "example": "line_strokedash",
+    "title": "Line Chart with Varying Stroke Dash",
+    "url": "https://vega.github.io/vega-lite/examples/line_strokedash.html"
+   },
+   "from": "example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "workflowTaken": "How do the methods differ?",
+   "stepsTaken": 5,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Table Heatmap, from syndromic surveillance, 2026",
+   "vegaLite": {
+    "example": "rect_heatmap",
+    "title": "Table Heatmap",
+    "url": "https://vega.github.io/vega-lite/examples/rect_heatmap.html"
+   },
+   "from": "example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "workflowTaken": "How do the methods differ?",
+   "stepsTaken": 2,
+   "stepsAdded": [
+    "Visits by syndrome and facility"
+   ]
+  },
+  {
+   "workflow": "Annual Weather Heatmap, from syndromic surveillance, 2026",
+   "vegaLite": {
+    "example": "rect_heatmap_weather",
+    "title": "Annual Weather Heatmap",
+    "url": "https://vega.github.io/vega-lite/examples/rect_heatmap_weather.html"
+   },
+   "from": "example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "workflowTaken": "How do the methods differ?",
+   "stepsTaken": 2,
+   "stepsAdded": [
+    "Visits by day and facility"
+   ]
+  },
+  {
+   "workflow": "Lasagna Plot, from syndromic surveillance, 2026",
+   "vegaLite": {
+    "example": "rect_lasagna",
+    "title": "Lasagna Plot",
+    "url": "https://vega.github.io/vega-lite/examples/rect_lasagna.html"
+   },
+   "from": "example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "workflowTaken": "How do the methods differ?",
+   "stepsTaken": 3,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Lookup, from South London, 1854",
+   "vegaLite": {
+    "example": "lookup",
+    "title": "Lookup",
+    "url": "https://vega.github.io/vega-lite/examples/lookup.html"
+   },
+   "from": "example-1855-cholera-south-london",
+   "commit": "37fb5715df900711da75428105ef6c0234b1a5b0",
+   "workflowTaken": "How did cholera in 1854 compare with 1849?",
+   "stepsTaken": 6,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Error Bars Showing Confidence Interval, from Salmonella in Germany, 2021",
+   "vegaLite": {
+    "example": "layer_point_errorbar_ci",
+    "title": "Error Bars Showing Confidence Interval",
+    "url": "https://vega.github.io/vega-lite/examples/layer_point_errorbar_ci.html"
+   },
+   "from": "example-2021-salmonella-germany",
+   "commit": "10e03829a6b9a7efdb1dea3274f2e12a422a671a",
+   "workflowTaken": "Adjusted for age and sex, is Galia melon still the answer?",
+   "stepsTaken": 3,
+   "stepsAdded": []
   }
- ],
- "charts": {
-  "bars": 6,
-  "dots": 1,
-  "heatmap": 1,
-  "pyramid": 1,
-  "series": 6,
-  "stacked": 1,
-  "strip": 1,
-  "tree": 1,
-  "xy": 1
- }
+ ]
 }

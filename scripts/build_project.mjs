@@ -1,13 +1,15 @@
-// THE CHARTS WORKED EXAMPLE: each kind of chart Fieldwork draws, from the worked examples' own data and workflows
-// (Fieldwork's experiment 244; the practitioner, 2026-12-04: "a worked example just for visualizations ... This will also
-// help improve and expand the repertoire of our chart widget"; and on harvesting: "Is it better to harvest outputs from
-// projects and worked examples for a gallery rather than generate the outputs independently?").
+// VEGA-LITE'S EXAMPLE GALLERY, REPRODUCED IN FIELDWORK FROM THE WORKED EXAMPLES' OWN DATA.
 //
-// Most workflows are taken as they are from the examples, read at the commits named below. Three are built here, for the
-// kinds of chart no runnable example draws, each on a copy of an example's own table, its provenance kept. Each workflow
-// is run with Fieldwork's own modules before the project is written; one that does not finish stops the build.
+// The practitioner, 2026-12-06: "We are supposed to reproduce as much of the Vega-lite gallery and if we can use our
+// worked example data well and good." Each gallery example Chart draws (Fieldwork's chart gallery audit,
+// docs/audits/chart-gallery-inventory.md) is one workflow here: a worked example's own table and its own steps, taken
+// from the example at a pinned commit, and a Chart step named after the gallery example it reproduces. A step is added
+// only where the gallery example needs the table shaped differently from any step the example already has.
 //
-// node scripts/build_project.mjs <a Fieldwork checkout, built> <the folder holding the example repositories>
+//   node scripts/build_project.mjs <Fieldwork, built> <the folder holding the example repositories>
+//
+// Every workflow is run with Fieldwork's own modules before the project is written. The project writes towards a
+// gallery, so Fieldwork's Notes tab shows the charts two to a row.
 import {execFileSync} from 'node:child_process';
 import {writeFileSync} from 'node:fs';
 import {gunzipSync, gzipSync} from 'node:zlib';
@@ -16,129 +18,220 @@ import {join, dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 
 const [fieldwork, examples] = process.argv.slice(2);
-if (!fieldwork || !examples) throw new Error('Give the path of a built Fieldwork checkout and of the folder holding the example repositories.');
+if (!fieldwork || !examples) throw new Error('Usage: node scripts/build_project.mjs <Fieldwork, built> <the example repositories>');
 const from = path => import(pathToFileURL(join(fieldwork, 'build', path)).href);
 const {syncProjectManifest} = await from('project-manifest.js');
 const {executeWorkflow, validateWorkflow} = await from('core.js');
 const {workflowOfProject} = await from('project-document.js');
-const {tableFromFetched} = await from('data-table-ui.js');
 const root = join(dirname(new URL(import.meta.url).pathname), '..');
 
-// EACH SOURCE AT A COMMIT, and the workflows taken from it by name; null takes every workflow that draws a chart.
-const SOURCES = [
-  ['example-1855-cholera-south-london', '37fb5715df900711da75428105ef6c0234b1a5b0', ['How many died per 1,000 people in each sub-district?', 'How did cholera in 1854 compare with 1849?']],
-  ['example-1940-oswego-church-supper', '55d074c10d3181400b24d6db20719246d356c586', ['When did they fall ill?']],
-  ['example-2015-mers-korea', 'a73d2336205744c8716dc6eedb7c8988d65557a7', ['Who were the 185 cases KDCA confirmed?', 'How many did each case infect?', 'Did it come in waves?', 'Who infected whom, and where?']],
-  ['example-2026-syndromic-surveillance', '9c09950378258992c7ee910047e6aca56b726b6b', ['Was there an unusual rise in any syndrome?', 'How do the methods differ?']],
-  ['example-2019-sierra-leone-measles', '00fdcc2115c13b23eb3cf0e470d092b0c68ef26b', ['Which districts had cases, and when?']],
-  ['example-2026-drc-ebola', '753f6c14e289209cd596e4d8a0f9873498873564', null],
-  ['example-2024-nigeria-immunization', 'e814f3dc79ae4835e7b190065ad4835d1542cf48', []],
-];
+// THE EXAMPLES, each at the commit Fieldwork pins.
+const AT = {
+  'example-1855-cholera-south-london': '37fb5715df900711da75428105ef6c0234b1a5b0',
+  'example-1940-oswego-church-supper': '55d074c10d3181400b24d6db20719246d356c586',
+  'example-2015-mers-korea': 'a73d2336205744c8716dc6eedb7c8988d65557a7',
+  'example-2021-salmonella-germany': '10e03829a6b9a7efdb1dea3274f2e12a422a671a',
+  'example-2024-nigeria-immunization': 'e814f3dc79ae4835e7b190065ad4835d1542cf48',
+  'example-2026-drc-ebola': '753f6c14e289209cd596e4d8a0f9873498873564',
+  'example-2026-syndromic-surveillance': '9c09950378258992c7ee910047e6aca56b726b6b',
+};
+const NAMES = {
+  'example-1855-cholera-south-london': 'South London, 1854',
+  'example-1940-oswego-church-supper': 'Oswego, 1940',
+  'example-2015-mers-korea': 'MERS in South Korea, 2015',
+  'example-2021-salmonella-germany': 'Salmonella in Germany, 2021',
+  'example-2024-nigeria-immunization': 'Nigeria’s immunization coverage',
+  'example-2026-drc-ebola': 'Ebola, bats and mining',
+  'example-2026-syndromic-surveillance': 'syndromic surveillance, 2026',
+};
 const read = new Map();
-const bundleOf = (repo, commit) => {
-  const key = `${repo}@${commit}`;
-  if (!read.has(key)) {
+const bundleOf = repo => {
+  const commit = AT[repo];
+  if (!commit) throw new Error(`${repo} has no pinned commit here.`);
+  if (!read.has(repo)) {
     const bytes = execFileSync('git', ['-C', join(examples, repo), 'show', `${commit}:fieldwork-project.json.gz`], {maxBuffer: 1 << 30});
-    read.set(key, {bundle: JSON.parse(gunzipSync(bytes).toString('utf8')), sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length});
+    read.set(repo, {bundle: JSON.parse(gunzipSync(bytes).toString('utf8')), sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length});
   }
-  return read.get(key);
+  return read.get(repo).bundle;
 };
 const plain = doc => doc.workflow ?? doc;
+const workflowIn = (repo, name) => {
+  const bundle = bundleOf(repo);
+  const i = bundle.workflows.findIndex(w => plain(w.document).name === name);
+  if (i < 0) throw new Error(`${repo} has no workflow "${name}".`);
+  return plain(workflowOfProject(bundle, i));
+};
 
+/** A STEP AND EVERYTHING IT READS FROM, as the example has them: the nodes upstream of `id` and the edges between them. */
+const upTo = (repo, name, id) => {
+  const doc = workflowIn(repo, name);
+  const keep = new Set([id]);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const e of doc.edges) if (keep.has(e.to) && !keep.has(e.from)) { keep.add(e.from); grew = true; }
+  }
+  if (!doc.nodes.some(n => n.id === id)) throw new Error(`"${name}" has no step ${id}.`);
+  return {nodes: structuredClone(doc.nodes.filter(n => keep.has(n.id))), edges: structuredClone(doc.edges.filter(e => keep.has(e.from) && keep.has(e.to))),
+    chartOf: chart => structuredClone(doc.nodes.find(n => n.id === chart)?.params)};
+};
+const node = (id, type, params) => ({id, type, x: 0, y: 0, params});
+
+// THE GALLERY: one entry per Vega-Lite example, in the gallery's own order.
+const gallery = [];
+/** `steps` follow the example's step `at`, each reading the one before it; the chart reads the last. */
+const reproduce = (key, title, repo, workflow, at, chart, steps = []) => gallery.push({key, title, repo, workflow, at, chart, steps});
+
+// AUTHORED RULES that compute one column from two, as an example's own rules do.
+const compute = (label, fields, column, left, operator, right) => node('compute', 'apply_ruleset', {label,
+  ruleset: {id: 'urn:fieldwork:ruleset:extract-contract', version: '1.0.0', title: 'Rules written in this workflow', inputs: [['projections', 'table']], output: 'table'},
+  parameters: {}, authored: {title: label, mustNotBeReadAs: '', parameters: [],
+    fields: fields.map(([attribute, predicate, unitLabel]) => ({attribute, predicate, kind: 'number', label: attribute, unit: 'http://qudt.org/vocab/unit/NUM', unitLabel})),
+    rules: [{any: [{all: []}], then: [{predicate: `fwa:c_${column.replace(/\W+/g, '_')}`, column, compute: {left, operator, right}}]}]}});
+
+const SL = 'example-1855-cholera-south-london', OS = 'example-1940-oswego-church-supper', MERS = 'example-2015-mers-korea',
+  SAL = 'example-2021-salmonella-germany', NG = 'example-2024-nigeria-immunization', EB = 'example-2026-drc-ebola',
+  SYN = 'example-2026-syndromic-surveillance';
+const RATE = ['How many died per 1,000 people in each sub-district?', 'mortality'];
+const XII = ['How did cholera in 1854 compare with 1849?', 'table-xii'];
+const KDCA = ['Who were the 185 cases KDCA confirmed?'];
+const VISITS = ['How do the methods differ?', 'apply_ruleset-1795309977474'];
+const DAILY = ['How do the methods differ?', 'case_series-1795309980890'];
+const NIGERIA = ['What changed from 2005 to 2024?', 'table_input-1793748696854'];
+const SALCASES = ['Who were the cases?', 'select_rows-1794800000002'];
+
+// Bar charts
+reproduce('bar', 'Simple Bar Chart', MERS, KDCA[0], 'group_table-1794679912756',
+  {chartTitle: 'MERS cases by week of report, South Korea, 2015'});
+reproduce('bar_aggregate', 'Aggregate Bar Chart', SAL, 'Where did the cases live?', 'group_table-1794800000025',
+  {keyColumn: 'iso', chartTitle: 'Salmonella Braenderup cases by federal state, Germany, 2021', xAxisTitle: 'Federal state (ISO 3166-2)'});
+reproduce('bar_aggregate_sort_by_encoding', 'Aggregate Bar Chart (Sorted)', SL, RATE[0], RATE[1], {copy: 'ranked-bars'});
+reproduce('stacked_bar_weather', 'Stacked Bar Chart', MERS, 'Did it come in waves?', 'case_series-1794680000005', {copy: 'chart_output-1794680000006'});
+reproduce('bar_month_temporal_band_center', 'Bar Chart with bars centered on time ticks', OS, 'When did they fall ill?', 'case_series-1794700000003',
+  {copy: 'chart_output-1794700000004'});
+reproduce('bar_negative', 'Bar Chart with Negative Values', SL, XII[0], XII[1],
+  {keyColumn: 'sub_district', chartTitle: 'Change in cholera deaths, 1854 less 1849, by sub-district', yAxisTitle: 'Deaths, 1854 less 1849'},
+  [compute('1854 less 1849', [['deaths 1854', 'fwa:deaths_1854', 'deaths'], ['deaths 1849', 'fwa:deaths_1849', 'deaths']], 'deaths 1854 less 1849',
+    {field: 'fwa:deaths_1854'}, 'minus', {field: 'fwa:deaths_1849'}),
+  node('change', 'select_rows', {label: 'The change alone', keyColumn: 'measure', values: ['deaths 1854 less 1849']})]);
+reproduce('bar_binned_data', 'Bar Chart from binned data', MERS, 'How deadly was it, and for whom?', 'table_input-1794679923588',
+  {keyColumn: 'age_class', chartTitle: 'MERS cases by age class, South Korea, 2015'},
+  [node('by-age', 'group_table', {label: 'Cases by age class', by: ['age_class'], aggregate: 'count'})]);
+reproduce('bar_percent_of_total', 'Percentage of Total', MERS, 'Who infected whom, and where?', 'table_input-1794679889421',
+  {keyColumn: 'exposure', chartTitle: 'Where each MERS transmission happened, % of 98 probable links'},
+  [node('share', 'group_table', {label: 'Links by setting, % of all', by: ['exposure'], aggregate: 'count', share: {within: []}}),
+    node('percent', 'select_rows', {label: 'The shares', keyColumn: 'statistic', values: ['% of all']})]);
+reproduce('bar_diverging_stack_population_pyramid', 'Population Pyramid (diverging stack)', SYN, ...VISITS,
+  {figure: 'pyramid', keyColumn: 'age_group', panelsBy: 'sex', chartTitle: 'Emergency department visits by age group and sex, January to June 2026', xAxisTitle: 'Visits'},
+  [node('by-age-sex', 'group_table', {label: 'Visits by age group and sex', by: ['age_group', 'sex'], aggregate: 'count'})]);
+reproduce('concat_population_pyramid', 'Population Pyramid (concatenated)', SAL, ...SALCASES,
+  {figure: 'pyramid', keyColumn: 'age_group7', panelsBy: 'sex', chartTitle: 'Salmonella Braenderup cases by age group and sex, Germany, 2021', xAxisTitle: 'Cases'},
+  [node('cases', 'select_rows', {label: 'The cases', keyColumn: 'fall', values: ['1']}),
+    node('sex-known', 'select_rows', {label: 'Sex recorded', keyColumn: 'sex', values: ['Female', 'Male']}),
+    node('by-age-sex', 'group_table', {label: 'Cases by age group and sex', by: ['age_group7', 'sex'], aggregate: 'count'})]);
+reproduce('trellis_bar', 'Trellis Bar Chart', SAL, 'Who were the cases?', 'group_table-1794800000003',
+  {keyColumn: 'age_group7', panelsBy: 'fall', chartTitle: 'Age groups of cases (1) and classical controls (0), %, Germany, 2021'},
+  [node('percent', 'select_rows', {label: 'The shares', keyColumn: 'statistic', values: ['% within fall']})]);
+
+// Scatter and strip plots
+reproduce('point_2d', 'Scatterplot', NG, ...NIGERIA,
+  {figure: 'xy', points: {pairBy: 'measure', pairX: 'dtp1_2005', pairY: 'dtp1_2024', matchOn: ['ID']}, chartTitle: 'DTP1 coverage in each LGA, 2005 against 2024, Nigeria'});
+reproduce('circle', 'Filled Circles', NG, ...NIGERIA,
+  {figure: 'xy', points: {pairBy: 'measure', pairX: 'dtp1_2014', pairY: 'dtp1_2024', matchOn: ['ID']}, chartTitle: 'DTP1 coverage in each LGA, 2014 against 2024, Nigeria'});
+reproduce('tick_strip', 'Strip Plot', SYN, ...VISITS,
+  {figure: 'strip', points: {rows: 'facility'}, chartTitle: 'Daily visits at each facility, January to June 2026'},
+  [node('by-day', 'group_table', {label: 'Visits by day and facility', by: ['date', 'facility'], aggregate: 'count'})]);
+
+// Line charts
+reproduce('line', 'Line Chart', EB, 'What has been published on Ebola, bats and mining, where, and when?', 'group_table-1798000005000',
+  {mark: 'line', chartTitle: 'Works on Ebola, bats and mining, each year'});
+reproduce('line_overlay', 'Line Chart with Point Markers', MERS, 'Did it come in waves?', 'table_input-1794680000001',
+  {mark: 'line', chartTitle: 'MERS cases by day of onset, South Korea, 2015'},
+  [node('by-day', 'case_series', {label: 'Cases by day of onset', source: 'table', dateField: 'dt_onset', dateKind: 'onset', period: 'day', rowAsCase: true, caseId: 'id'})]);
+reproduce('line_overlay_stroked', 'Line Chart with Stroked Point Markers', SYN, ...VISITS,
+  {mark: 'line', chartTitle: 'Emergency department visits by week, January to June 2026'},
+  [node('by-week', 'case_series', {label: 'Visits by week', source: 'table', dateField: 'date', dateKind: 'other', period: 'week', rowAsCase: true, caseId: 'visit_id'})]);
+reproduce('line_color', 'Multi Series Line Chart', SYN, 'Was there an unusual rise in any syndrome?', 'case_series-1795309953056', {copy: 'chart_output-1795309962841'});
+reproduce('repeat_layer', 'Multi Series Line Chart with Repeat Operator', SYN, ...VISITS,
+  {figure: 'series', panelsBy: 'syndrome', chartTitle: 'Visits by week, one line per syndrome, January to June 2026'},
+  [node('by-week', 'case_series', {label: 'Visits by week and syndrome', source: 'table', dateField: 'date', dateKind: 'other', period: 'week', rowAsCase: true, caseId: 'visit_id', splitBy: 'syndrome'})]);
+reproduce('line_color_halo', 'Multi Series Line Chart with Halo Stroke', MERS, 'Did it come in waves?', 'case_series-1794680000005',
+  {figure: 'series', panelsBy: 'generation', chartTitle: 'MERS cases by day of onset, one line per generation, South Korea, 2015'});
+reproduce('line_skip_invalid_mid_overlay', 'Line Chart with Markers and Invalid Values', SYN, 'How do the methods differ?', 'detect_unusual_counts-1795309991507',
+  {copy: 'chart_output-1795309999509'});
+reproduce('line_strokedash', 'Line Chart with Varying Stroke Dash', SYN, 'How do the methods differ?', 'detect_unusual_counts-1795309988924',
+  {copy: 'chart_output-1795309996891'});
+
+// Table-based plots
+reproduce('rect_heatmap', 'Table Heatmap', SYN, ...VISITS,
+  {figure: 'heatmap', points: {rows: 'syndrome', along: 'facility'}, chartTitle: 'Visits by syndrome and facility, January to June 2026'},
+  [node('by-cell', 'group_table', {label: 'Visits by syndrome and facility', by: ['syndrome', 'facility'], aggregate: 'count'})]);
+reproduce('rect_heatmap_weather', 'Annual Weather Heatmap', SYN, ...VISITS,
+  {figure: 'heatmap', points: {rows: 'facility', along: 'date'}, chartTitle: 'Visits each day at each facility, January to June 2026'},
+  [node('by-day', 'group_table', {label: 'Visits by day and facility', by: ['date', 'facility'], aggregate: 'count'})]);
+reproduce('rect_lasagna', 'Lasagna Plot', SYN, ...DAILY,
+  {figure: 'heatmap', points: {rows: 'syndrome', along: 'period'}, chartTitle: 'Visits each day, one row per syndrome, January to June 2026'});
+
+// Other: shaped by a step first
+reproduce('lookup', 'Lookup', SL, XII[0], 'select_rows-1793490592655', {copy: 'chart_output-1793490594441'});
+reproduce('layer_point_errorbar_ci', 'Error Bars Showing Confidence Interval', SAL, 'Adjusted for age and sex, is Galia melon still the answer?', 'regression-1793810617601',
+  {chartTitle: 'Galia melon and Salmonella Braenderup, odds ratios adjusted for age group and sex'});
+
+// THE WORKFLOWS, one per gallery example: the example's steps, any added, and the chart named after the gallery example.
 const project = 'charts-from-the-worked-examples';
 const workflows = [], taken = [], dictionaries = [], seen = new Set();
-const add = (document, source) => {
-  const key = `${project}/w${workflows.length + 1}`;
-  const doc = structuredClone(document);
-  doc.projectId = project; doc.workflowKey = key;
-  workflows.push({key, document: doc}); taken.push({workflow: doc.name, ...source});
-};
-for (const [repo, commit, names] of SOURCES) {
-  const {bundle} = bundleOf(repo, commit);
-  for (const d of bundle.project.dictionaries ?? []) if (!seen.has(d.sha256)) { seen.add(d.sha256); dictionaries.push(d); }
-  bundle.workflows.forEach((w, i) => {
-    const doc = plain(workflowOfProject(bundle, i));
-    if (names !== null && !names.includes(doc.name)) return;
-    if (!doc.nodes.some(n => n.type === 'chart_output')) return;
-    add(doc, {from: repo, commit});
+for (const g of gallery) {
+  const chain = upTo(g.repo, g.workflow, g.at);
+  for (const d of bundleOf(g.repo).project.dictionaries ?? []) if (!seen.has(d.sha256)) { seen.add(d.sha256); dictionaries.push(d); }
+  let last = g.at;
+  g.steps.forEach((s, i) => {
+    const id = `${s.id}-${i + 1}`;
+    chain.nodes.push({...s, id});
+    chain.edges.push({id: `added-${i + 1}`, from: last, to: id, port: s.type === 'case_series' ? 'cases' : s.type === 'relate_table' ? 'records' : 'records'});
+    // A RELATE BRINGS FROM THE STEP BEFORE THE ONE IT FOLLOWS: the mean is related onto the rows it was taken from.
+    if (s.type === 'relate_table') {
+      const before = chain.edges.find(e => e.to === last)?.from ?? g.at;
+      chain.edges[chain.edges.length - 1] = {id: `added-${i + 1}`, from: before, to: id, port: 'records'};
+      chain.edges.push({id: `added-${i + 1}b`, from: last, to: id, port: 'related'});
+    }
+    if (s.type === 'apply_ruleset') chain.edges[chain.edges.length - 1].port = 'projections';
+    last = id;
   });
+  const {copy, ...own} = g.chart;
+  const params = {...(copy ? chain.chartOf(copy) : {}), ...own, label: g.title};
+  chain.nodes.push(node('chart', 'chart_output', params));
+  chain.edges.push({id: 'to-chart', from: last, to: 'chart', port: 'records'});
+  const key = `${project}/w${workflows.length + 1}`;
+  const doc = {schema: 'fieldwork/workflow/1', name: `${g.title}, from ${NAMES[g.repo]}`, nodes: chain.nodes, edges: chain.edges, projectId: project, workflowKey: key};
+  workflows.push({key, document: doc, gallery: g});
+  taken.push({workflow: doc.name, vegaLite: {example: g.key, title: g.title, url: `https://vega.github.io/vega-lite/examples/${g.key}.html`},
+    from: g.repo, commit: AT[g.repo], workflowTaken: g.workflow, stepsTaken: chain.nodes.length - g.steps.length - 1, stepsAdded: g.steps.map(s => s.params.label)});
 }
 
-// THE KINDS NO RUNNABLE EXAMPLE DRAWS, built on a copy of an example's own table.
-const tableOf = (repo, commit, name) => {
-  const {bundle} = bundleOf(repo, commit);
-  const i = bundle.workflows.findIndex(w => plain(w.document).name === name);
-  return structuredClone(plain(workflowOfProject(bundle, i)).nodes.find(n => n.type === 'table_input'));
-};
-const node = (id, type, params, x = 0, y = 0) => ({id, type, x, y, params});
-const edge = (id, a, b, port) => ({id, from: a, to: b, port});
-const built = (name, nodes, edges, repo, commit, table) =>
-  add({schema: 'fieldwork/workflow/1', name, nodes, edges}, {built: true, table: {from: repo, commit, workflow: table}});
-const [, sCommit] = SOURCES[3];
-const visits = {...tableOf('example-2026-syndromic-surveillance', sCommit, 'How do the methods differ?'), id: 'visits'};
-built('Who came to the emergency departments, by age and sex?', [visits,
-  node('by-age-sex', 'group_table', {label: 'Visits by age group and sex', by: ['age_group', 'sex'], aggregate: 'count', total: 'visits'}, 300),
-  node('pyramid', 'chart_output', {label: 'Visits by age group and sex', figure: 'pyramid', keyColumn: 'age_group', panelsBy: 'sex',
-    chartTitle: 'Emergency department visits by age group and sex, January to June 2026', xAxisTitle: 'Visits'}, 600)],
-  [edge('e1', 'visits', 'by-age-sex', 'records'), edge('e2', 'by-age-sex', 'pyramid', 'records')],
-  'example-2026-syndromic-surveillance', sCommit, 'How do the methods differ?');
-built('How many visits did each facility have a day?', [structuredClone(visits),
-  node('by-day', 'group_table', {label: 'Visits by day and facility', by: ['date', 'facility'], aggregate: 'count', total: 'visits'}, 300),
-  node('dots', 'chart_output', {label: 'Every day’s visits, by facility', figure: 'dots', points: {along: 'date', colourBy: 'facility'},
-    chartTitle: 'Visits each day, by facility, January to June 2026'}, 600, 0),
-  node('strip', 'chart_output', {label: 'The range of each facility’s daily visits', figure: 'strip', points: {rows: 'facility'},
-    chartTitle: 'Daily visits at each facility, January to June 2026'}, 600, 200)],
-  [edge('e1', 'visits', 'by-day', 'records'), edge('e2', 'by-day', 'dots', 'records'), edge('e3', 'by-day', 'strip', 'records')],
-  'example-2026-syndromic-surveillance', sCommit, 'How do the methods differ?');
-const [, nCommit] = SOURCES[6];
-const coverage = {...tableOf('example-2024-nigeria-immunization', nCommit, 'What changed from 2005 to 2024?'), id: 'coverage'};
-built('Did DTP1 coverage rise from 2005 to 2024 in each LGA?', [coverage,
-  node('xy', 'chart_output', {label: 'DTP1 coverage, 2005 against 2024', figure: 'xy',
-    points: {pairBy: 'measure', pairX: 'dtp1_2005', pairY: 'dtp1_2024', matchOn: ['ID']}, chartTitle: 'DTP1 coverage in each LGA, 2005 against 2024, Nigeria'}, 300)],
-  [edge('e1', 'coverage', 'xy', 'records')], 'example-2024-nigeria-immunization', nCommit, 'What changed from 2005 to 2024?');
-
-// EVERY WORKFLOW RUN before anything is written. The study area's readiness is stood in for as Fieldwork's unit tests do;
-// opened in Fieldwork, the run reasons for itself.
-const kinds = new Map();
+// EVERY WORKFLOW RUN before anything is written.
 for (const w of workflows) {
   syncProjectManifest(w.document, true);
   validateWorkflow(w.document);
   const areas = w.document.nodes.filter(n => n.type === 'study_area').map(n => n.id);
-  // A TABLE FETCHED BY ADDRESS keeps no rows in the project, as in its example. For the run, the file is read from the
-  // example's own repository at the commit its address names, checked against the digest the step keeps, and read as
-  // Fieldwork's Fetch the table reads it. The project written keeps the address, not the rows.
-  const runnable = structuredClone(w.document);
-  for (const n of runnable.nodes) {
-    const remote = n.type === 'table_input' && !n.params.data.rows.length && n.params.remote;
-    if (!remote) continue;
-    const at = remote.url.match(/^https:\/\/raw\.githubusercontent\.com\/digital-twin-ph\/([^/]+)\/([0-9a-f]{40})\/(.+)$/);
-    if (!at) throw new Error(`${w.document.name}: ${remote.url} is not a file of an example repository at a commit.`);
-    const bytes = execFileSync('git', ['-C', join(examples, at[1]), 'show', `${at[2]}:${at[3]}`], {maxBuffer: 1 << 30});
-    const digest = createHash('sha256').update(bytes).digest('hex');
-    if (remote.sha256 && digest !== remote.sha256) throw new Error(`${at[3]} at ${at[2].slice(0, 7)} is not the file the step names.`);
-    const read = await tableFromFetched(new File([bytes], at[3].split('/').pop()), {keys: n.params.keys, valueField: n.params.valueField, unit: n.params.unit,
-      ...(n.params.wide ? {wide: n.params.wide} : {}), primaryKey: n.params.data.primaryKey, secondaryKeys: n.params.data.secondaryKeys});
-    n.params.data = {...read.data, ...(n.params.data.source ? {source: n.params.data.source} : {})};
-    if (read.sourceTable) n.params.sourceTable = read.sourceTable;
-  }
-  const run = await executeWorkflow(runnable,
+  const run = await executeWorkflow(structuredClone(w.document),
     async () => areas.map(id => ({subject: `urn:fieldwork:area:${id}`, predicate: 'urn:fieldwork:readyForSpatialAnalysis', object: 'true'})));
   const failed = run.unfinished?.length ? run.unfinished.map(u => `${u.nodeId}: ${u.message}`).join('; ') : '';
-  if (failed) throw new Error(`${w.document.name}: ${failed}`);
-  for (const n of w.document.nodes) if (n.type === 'chart_output') kinds.set(n.params.figure ?? 'bars', (kinds.get(n.params.figure ?? 'bars') ?? 0) + 1);
+  const chart = run.outputs.find(o => o.nodeId === 'chart');
+  if (failed || !chart) throw new Error(`${w.document.name}: ${failed || 'no chart was drawn'}`);
   console.log(`ran: ${w.document.name}`);
 }
 
 const bundle = {schema: 'fieldwork/project-document/1', exportedAt: '2026-12-06T00:00:00.000Z', project: {schema: 'fieldwork/project/2', id: project,
-  name: 'Charts from the worked examples', subject: 'Each kind of chart Fieldwork draws, from the worked examples’ own data and workflows',
+  name: 'Vega-Lite’s gallery, from the worked examples', subject: 'Vega-Lite’s example gallery reproduced with Fieldwork’s Chart, from the worked examples’ own data and steps',
+  // WRITING TOWARDS A GALLERY (the practitioner, 2026-12-06: "It does not look like a gallery. Looks like a publication."):
+  // with no target named, Draft opened as a publication.
+  targets: ['gallery'],
   workflows: workflows.map(w => w.key), createdAt: '2026-12-06T00:00:00.000Z', changedAt: '2026-12-06T00:00:00.000Z',
-  ...(dictionaries.length ? {dictionaries} : {})}, workflows};
-const text = JSON.stringify(bundle), gz = gzipSync(text);
+  ...(dictionaries.length ? {dictionaries} : {})}, workflows: workflows.map(({key, document}) => ({key, document}))};
+const gz = gzipSync(JSON.stringify(bundle));
 writeFileSync(join(root, 'fieldwork-project.json.gz'), gz);
 writeFileSync(join(root, 'sources.json'), JSON.stringify({
-  what: 'Where each workflow of fieldwork-project.json.gz came from: taken from an example at a commit, or built here on a table taken from one.',
-  examples: [...read.entries()].map(([key, v]) => ({repository: `https://github.com/digital-twin-ph/${key.split('@')[0]}`, commit: key.split('@')[1],
+  what: 'Which Vega-Lite gallery example each workflow of fieldwork-project.json.gz reproduces, and the worked example its steps were taken from, at a commit.',
+  examples: [...read.entries()].map(([repo, v]) => ({repository: `https://github.com/digital-twin-ph/${repo}`, commit: AT[repo],
     file: 'fieldwork-project.json.gz', sha256: v.sha256, bytes: v.bytes})),
-  workflows: taken, charts: Object.fromEntries([...kinds].sort())}, null, 1) + '\n');
-console.log(`wrote fieldwork-project.json.gz: ${workflows.length} workflows, ${[...kinds.values()].reduce((a, b) => a + b, 0)} charts `
-  + `(${[...kinds].map(([k, n]) => `${k} ${n}`).join(', ')}), ${(gz.length / 1e6).toFixed(1)} MB`);
+  workflows: taken}, null, 1) + '\n');
+console.log(`wrote fieldwork-project.json.gz: ${workflows.length} gallery examples, ${(gz.length / 1e6).toFixed(1)} MB`);

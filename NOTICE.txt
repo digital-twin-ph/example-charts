@@ -1,4 +1,4 @@
-Charts from the worked examples
+Vega-Lite’s gallery, from the worked examples
 
 The workflows in fieldwork-project.json.gz carry data from Fieldwork's worked examples. Each keeps its example's terms.
 This repository's own files (scripts, README, sources.json, provenance.json) are CC0-1.0; see LICENSE.
@@ -17,13 +17,13 @@ MERS in Korea, 2015 (example-2015-mers-korea)
   that basis, attributed.
   Korea Disease Control and Prevention Agency, all 185 confirmed cases, data.go.kr 15155636, no restriction on use.
 
+Salmonella Braenderup and melons, Germany, 2021 (example-2021-salmonella-germany)
+  Luczynska A, Dreesman J, Mertens E, Wollenweber M, Perriat D, Rosner B. Dataset for "Recruiting controls from an
+  online panel for a case-control study enabled a timely and reliable foodborne Salmonella outbreak investigation,
+  Germany 2021". Zenodo, 2022. doi:10.5281/zenodo.7333295. CC-BY-4.0. The authors have not endorsed this use.
+
 Syndromic surveillance, 2026 (example-2026-syndromic-surveillance)
   Made up for that example; no record describes a person. CC-BY-4.0. Credit: the Fieldwork project.
-
-Measles in Sierra Leone, 2019 (example-2019-sierra-leone-measles)
-  Sierra Leone Field Epidemiology Training Program, measles line list, used with the programme's agreement for
-  distributable training materials; de-identified and made semi-synthetic by the Fieldwork project. No row is a person.
-  The line list is read from that repository by its address; it is not copied here.
 
 Ebola, bats and mining: the literature, 2014 to 2024 (example-2026-drc-ebola)
   OpenAlex (CC0), Europe PMC and PubMed Central (their services' terms, not reviewed), searched 2026-12-06; abstracts

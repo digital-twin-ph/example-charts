@@ -1,42 +1,68 @@
-# Charts from the worked examples
+# Vega-Lite’s gallery, from the worked examples
 
-Each kind of chart [Fieldwork](https://github.com/fieldwork-app/fieldwork) draws, in one project, from the worked
-examples' own data and workflows. Open `fieldwork-project.json.gz` in Fieldwork, run it, and choose **Draft as →
-Gallery** to see every chart on one page, each with its note as its caption and the workflow it came from named under it.
+The [Vega-Lite example gallery](https://vega.github.io/vega-lite/examples/), drawn by
+[Fieldwork](https://github.com/fieldwork-app/fieldwork)'s Chart from the worked examples' own data. Each workflow is one
+gallery example, named after it. Open `fieldwork-project.json.gz` in Fieldwork and run it: the project writes towards a
+gallery, so its **Notes** tab shows every chart on one page, each numbered, captioned and naming the workflow it came from.
 
-Most workflows are taken as they are from the worked examples, each at the commit named in `sources.json`. Three are
-built here, for the kinds of chart no runnable example draws: a population pyramid, every value through time and the
-range of each, and two numbers against each other. Each is built on a copy of an example's own table, its source kept.
+Fieldwork's [chart gallery inventory](https://github.com/fieldwork-app/fieldwork/blob/main/docs/audits/chart-gallery-inventory.md)
+marks 34 gallery examples that Chart draws, or draws after a step. **27 are here.** The other 7 are listed below with
+what stands in the way.
 
-| | Workflow | Kind of chart | Charts | From |
-| --- | --- | --- | --- | --- |
-| 1 | How many died per 1,000 people in each sub-district? | Bars | 1 | [1855-cholera-south-london](https://github.com/digital-twin-ph/example-1855-cholera-south-london/tree/37fb5715df900711da75428105ef6c0234b1a5b0) |
-| 2 | How did cholera in 1854 compare with 1849? | Bars | 1 | [1855-cholera-south-london](https://github.com/digital-twin-ph/example-1855-cholera-south-london/tree/37fb5715df900711da75428105ef6c0234b1a5b0) |
-| 3 | When did they fall ill? | Bars | 1 | [1940-oswego-church-supper](https://github.com/digital-twin-ph/example-1940-oswego-church-supper/tree/55d074c10d3181400b24d6db20719246d356c586) |
-| 4 | Who infected whom, and where? | Transmission tree | 1 | [2015-mers-korea](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7) |
-| 5 | Who were the 185 cases KDCA confirmed? | Bars | 1 | [2015-mers-korea](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7) |
-| 6 | How many did each case infect? | Bars | 1 | [2015-mers-korea](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7) |
-| 7 | Did it come in waves? | Stacked epidemic curve | 1 | [2015-mers-korea](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7) |
-| 8 | Was there an unusual rise in any syndrome? | Series together | 3 | [2026-syndromic-surveillance](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b) |
-| 9 | How do the methods differ? | Series together | 3 | [2026-syndromic-surveillance](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b) |
-| 10 | Which districts had cases, and when? | Heat map | 1 | [2019-sierra-leone-measles](https://github.com/digital-twin-ph/example-2019-sierra-leone-measles/tree/00fdcc2115c13b23eb3cf0e470d092b0c68ef26b) |
-| 11 | What has been published on Ebola, bats and mining, where, and when? | Bars | 1 | [2026-drc-ebola](https://github.com/digital-twin-ph/example-2026-drc-ebola/tree/753f6c14e289209cd596e4d8a0f9873498873564) |
-| 12 | Who came to the emergency departments, by age and sex? | Population pyramid | 1 | Built here, on [2026-syndromic-surveillance](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b)’s table |
-| 13 | How many visits did each facility have a day? | Every value through time, Range of each | 2 | Built here, on [2026-syndromic-surveillance](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b)’s table |
-| 14 | Did DTP1 coverage rise from 2005 to 2024 in each LGA? | Two numbers against each other | 1 | Built here, on [2024-nigeria-immunization](https://github.com/digital-twin-ph/example-2024-nigeria-immunization/tree/e814f3dc79ae4835e7b190065ad4835d1542cf48)’s table |
+Each workflow is a worked example's own steps, copied from that example at the commit named in `sources.json`, up to
+the table the chart needs. Where the example's table is not yet the gallery example's shape, a step is added after them,
+named in the last column.
 
-**14 workflows, 19 charts, 9 kinds.** Fieldwork's Chart draws nine kinds and all
-nine are here. Every workflow was run with Fieldwork's own modules before the project was written.
+| | Gallery example | Taken from | Steps added |
+| --- | --- | --- | --- |
+| 1 | [Simple Bar Chart](https://vega.github.io/vega-lite/examples/bar.html) | [MERS in South Korea, 2015](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7): Who were the 185 cases KDCA confirmed? | — |
+| 2 | [Aggregate Bar Chart](https://vega.github.io/vega-lite/examples/bar_aggregate.html) | [Salmonella in Germany, 2021](https://github.com/digital-twin-ph/example-2021-salmonella-germany/tree/10e03829a6b9a7efdb1dea3274f2e12a422a671a): Where did the cases live? | — |
+| 3 | [Aggregate Bar Chart (Sorted)](https://vega.github.io/vega-lite/examples/bar_aggregate_sort_by_encoding.html) | [South London, 1854](https://github.com/digital-twin-ph/example-1855-cholera-south-london/tree/37fb5715df900711da75428105ef6c0234b1a5b0): How many died per 1,000 people in each sub-district? | — |
+| 4 | [Stacked Bar Chart](https://vega.github.io/vega-lite/examples/stacked_bar_weather.html) | [MERS in South Korea, 2015](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7): Did it come in waves? | — |
+| 5 | [Bar Chart with bars centered on time ticks](https://vega.github.io/vega-lite/examples/bar_month_temporal_band_center.html) | [Oswego, 1940](https://github.com/digital-twin-ph/example-1940-oswego-church-supper/tree/55d074c10d3181400b24d6db20719246d356c586): When did they fall ill? | — |
+| 6 | [Bar Chart with Negative Values](https://vega.github.io/vega-lite/examples/bar_negative.html) | [South London, 1854](https://github.com/digital-twin-ph/example-1855-cholera-south-london/tree/37fb5715df900711da75428105ef6c0234b1a5b0): How did cholera in 1854 compare with 1849? | 1854 less 1849, The change alone |
+| 7 | [Bar Chart from binned data](https://vega.github.io/vega-lite/examples/bar_binned_data.html) | [MERS in South Korea, 2015](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7): How deadly was it, and for whom? | Cases by age class |
+| 8 | [Percentage of Total](https://vega.github.io/vega-lite/examples/bar_percent_of_total.html) | [MERS in South Korea, 2015](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7): Who infected whom, and where? | Links by setting, % of all, The shares |
+| 9 | [Population Pyramid (diverging stack)](https://vega.github.io/vega-lite/examples/bar_diverging_stack_population_pyramid.html) | [Syndromic surveillance, 2026](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b): How do the methods differ? | Visits by age group and sex |
+| 10 | [Population Pyramid (concatenated)](https://vega.github.io/vega-lite/examples/concat_population_pyramid.html) | [Salmonella in Germany, 2021](https://github.com/digital-twin-ph/example-2021-salmonella-germany/tree/10e03829a6b9a7efdb1dea3274f2e12a422a671a): Who were the cases? | The cases, Sex recorded, Cases by age group and sex |
+| 11 | [Trellis Bar Chart](https://vega.github.io/vega-lite/examples/trellis_bar.html) | [Salmonella in Germany, 2021](https://github.com/digital-twin-ph/example-2021-salmonella-germany/tree/10e03829a6b9a7efdb1dea3274f2e12a422a671a): Who were the cases? | The shares |
+| 12 | [Scatterplot](https://vega.github.io/vega-lite/examples/point_2d.html) | [Nigeria’s immunization coverage](https://github.com/digital-twin-ph/example-2024-nigeria-immunization/tree/e814f3dc79ae4835e7b190065ad4835d1542cf48): What changed from 2005 to 2024? | — |
+| 13 | [Filled Circles](https://vega.github.io/vega-lite/examples/circle.html) | [Nigeria’s immunization coverage](https://github.com/digital-twin-ph/example-2024-nigeria-immunization/tree/e814f3dc79ae4835e7b190065ad4835d1542cf48): What changed from 2005 to 2024? | — |
+| 14 | [Strip Plot](https://vega.github.io/vega-lite/examples/tick_strip.html) | [Syndromic surveillance, 2026](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b): How do the methods differ? | Visits by day and facility |
+| 15 | [Line Chart](https://vega.github.io/vega-lite/examples/line.html) | [Ebola, bats and mining](https://github.com/digital-twin-ph/example-2026-drc-ebola/tree/753f6c14e289209cd596e4d8a0f9873498873564): What has been published on Ebola, bats and mining, where, and when? | — |
+| 16 | [Line Chart with Point Markers](https://vega.github.io/vega-lite/examples/line_overlay.html) | [MERS in South Korea, 2015](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7): Did it come in waves? | Cases by day of onset |
+| 17 | [Line Chart with Stroked Point Markers](https://vega.github.io/vega-lite/examples/line_overlay_stroked.html) | [Syndromic surveillance, 2026](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b): How do the methods differ? | Visits by week |
+| 18 | [Multi Series Line Chart](https://vega.github.io/vega-lite/examples/line_color.html) | [Syndromic surveillance, 2026](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b): Was there an unusual rise in any syndrome? | — |
+| 19 | [Multi Series Line Chart with Repeat Operator](https://vega.github.io/vega-lite/examples/repeat_layer.html) | [Syndromic surveillance, 2026](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b): How do the methods differ? | Visits by week and syndrome |
+| 20 | [Multi Series Line Chart with Halo Stroke](https://vega.github.io/vega-lite/examples/line_color_halo.html) | [MERS in South Korea, 2015](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7): Did it come in waves? | — |
+| 21 | [Line Chart with Markers and Invalid Values](https://vega.github.io/vega-lite/examples/line_skip_invalid_mid_overlay.html) | [Syndromic surveillance, 2026](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b): How do the methods differ? | — |
+| 22 | [Line Chart with Varying Stroke Dash](https://vega.github.io/vega-lite/examples/line_strokedash.html) | [Syndromic surveillance, 2026](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b): How do the methods differ? | — |
+| 23 | [Table Heatmap](https://vega.github.io/vega-lite/examples/rect_heatmap.html) | [Syndromic surveillance, 2026](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b): How do the methods differ? | Visits by syndrome and facility |
+| 24 | [Annual Weather Heatmap](https://vega.github.io/vega-lite/examples/rect_heatmap_weather.html) | [Syndromic surveillance, 2026](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b): How do the methods differ? | Visits by day and facility |
+| 25 | [Lasagna Plot](https://vega.github.io/vega-lite/examples/rect_lasagna.html) | [Syndromic surveillance, 2026](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b): How do the methods differ? | — |
+| 26 | [Lookup](https://vega.github.io/vega-lite/examples/lookup.html) | [South London, 1854](https://github.com/digital-twin-ph/example-1855-cholera-south-london/tree/37fb5715df900711da75428105ef6c0234b1a5b0): How did cholera in 1854 compare with 1849? | — |
+| 27 | [Error Bars Showing Confidence Interval](https://vega.github.io/vega-lite/examples/layer_point_errorbar_ci.html) | [Salmonella in Germany, 2021](https://github.com/digital-twin-ph/example-2021-salmonella-germany/tree/10e03829a6b9a7efdb1dea3274f2e12a422a671a): Adjusted for age and sex, is Galia melon still the answer? | — |
 
-*Which districts had cases, and when?* reads Sierra Leone's line list by its address, as the Sierra Leone example does:
-choose **Fetch the table** on its first step before running it.
+## Not here yet
+
+| Gallery example | What stands in the way |
+| --- | --- |
+| [Difference from Average](https://vega.github.io/vega-lite/examples/joinaggregate_mean_difference.html) | no step puts a group's mean beside each of its rows |
+| [Difference from Annual Average](https://vega.github.io/vega-lite/examples/joinaggregate_mean_difference_by_year.html) | as above, within each year |
+| [Residual Graph](https://vega.github.io/vega-lite/examples/joinaggregate_residual_graph.html) | Regression does not give each row's residual |
+| [Top-K Items](https://vega.github.io/vega-lite/examples/window_top_k.html) | no step keeps the first *n* rows by a value |
+| [Argmax](https://vega.github.io/vega-lite/examples/bar_argmax.html) | no step names the row with the largest value in each group |
+| [Line Chart with Confidence Interval Band](https://vega.github.io/vega-lite/examples/layer_line_errorband_ci.html) | the one worked example that draws it, the dengue lag-response, needs satellite steps that do not run here |
+| [Scatterplot with Null Values in Grey](https://vega.github.io/vega-lite/examples/point_invalid_color.html) | Chart draws it; no worked example's table has two columns of numbers and a third with empty cells to shade by |
+
+Each one Chart or a step closes later is added here.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `fieldwork-project.json.gz` | The Fieldwork project: 14 workflows |
-| `sources.json` | Where each workflow came from: the example, its commit and the digest of the project file it was read from |
+| `fieldwork-project.json.gz` | The Fieldwork project: 27 workflows, one for each gallery example |
+| `sources.json` | Which gallery example each workflow reproduces, the worked example and commit its steps were taken from, and the steps added |
 | `scripts/build_project.mjs` | Builds the project from the examples at those commits with Fieldwork's own modules, and runs every workflow before writing |
 | `provenance.json` | What was run, when, and with which versions |
 | `NOTICE.txt` | The terms of each example's data, which every workflow taken from it keeps |
@@ -50,10 +76,11 @@ node scripts/build_project.mjs <Fieldwork, built> <the folder holding the exampl
 ## Terms
 
 The data in each workflow is its example's, under that example's terms: see `NOTICE.txt`. `LICENSE` (CC0) covers this
-repository's own files, not the data.
+repository's own files, not the data. Vega-Lite's gallery is named and linked, not copied: none of its data or
+specifications are here.
 
 ## What this does not establish
 
-That every chart is a good choice for its data: the charts are the examples' own, chosen for their questions, and the
-three built here show what Chart can draw. Kinds of chart Fieldwork does not draw are recorded in Fieldwork's
-[chart gallery inventory](https://github.com/fieldwork-app/fieldwork/blob/main/docs/audits/chart-gallery-inventory.md), not here.
+That each chart is a good choice for its data: each reproduces a gallery example's form, and the data was chosen because
+a worked example had it in that shape. Nor that a chart matches its gallery example in every detail: the form is the
+same, the styling is Fieldwork's.

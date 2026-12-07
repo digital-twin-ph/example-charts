@@ -1,22 +1,22 @@
 {
- "what": "Each kind of chart Fieldwork draws, in one project built from the worked examples' own data and workflows.",
+ "what": "Vega-Lite's example gallery, 27 of the 34 examples Fieldwork's Chart draws, each drawn from a worked example's own data and steps.",
  "project": {
   "by": "scripts/build_project.mjs",
   "fieldwork": {
    "repository": "https://github.com/fieldwork-app/fieldwork",
-   "commit": "70eaf101",
+   "commit": "13e791ae, with the uncommitted 0.218 work that shows a gallery on the Notes tab",
    "version": "0.218.0 (in development)"
   },
   "built": "2026-12-06",
   "file": "fieldwork-project.json.gz",
-  "sha256": "8039b34298be03fc977a370df0fcfd6656314b762c8559560cacaa97371a5e9b",
+  "sha256": "b8ab1d97f7a7cbfffe9b9657f66b1ceebb685e072b5de7da0f4b3839b683e3fa",
   "sources": "sources.json",
-  "run": "Every workflow run with Fieldwork's own modules before the project was written: 14 of 14 finished. Sierra Leone's line list, which the project reads by its address, was read for the run from that repository at the commit its address names and checked against the digest the step keeps."
+  "run": "Every workflow run with Fieldwork's own modules before the project was written: 27 of 27 finished."
  },
  "licence": "NOTICE.txt",
- "doesNotEstablish": "That each chart is the best for its data: the charts taken are the examples' own; the three built here show what Chart can draw. Nor that every figure is legible at half width: experiment 244 measured the smallest print of half-width charts as small, and that is open in Fieldwork.",
+ "doesNotEstablish": "That each chart is a good choice for its data, or matches its gallery example in every detail: the form is the gallery's, the styling Fieldwork's. Nor that every figure is legible at half width: experiment 244 measured the smallest print of half-width charts as small, and that is open in Fieldwork.",
  "gallery": {
-  "seen": "2026-12-06, Chromium, Fieldwork 70eaf101 served locally: the project imported, Sierra Leone's line list fetched (answered from that repository at the commit its address names, so nothing was downloaded), every workflow run, and Draft as Gallery laid out: 14 of 14 workflows ran, 19 figures, no page error, no request outside the page.",
+  "seen": "2026-12-06, Chromium, Fieldwork served locally from the 0.218 worktree: the project imported, all 27 workflows run (27 ran), and the Notes tab showed the gallery, Figures 1 to 27, each captioned with its gallery example's title.",
   "not": "WebKit, a phone, or the published site."
  }
 }
