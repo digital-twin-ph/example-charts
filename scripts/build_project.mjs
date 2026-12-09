@@ -24,6 +24,7 @@ const {syncProjectManifest} = await from('project-manifest.js');
 const {assignPayloadRefs} = await from('project.js');
 const {executeWorkflow, validateWorkflow} = await from('core.js');
 const {workflowOfProject, projectDocument} = await from('project-document.js');
+const {tableFromFetched} = await from('data-table-ui.js');
 const root = join(dirname(new URL(import.meta.url).pathname), '..');
 
 // THE EXAMPLES, each at the commit Fieldwork pins.
@@ -80,6 +81,35 @@ const reproduceMap = (key, title, repo, workflow, at, settings = {}) => gallery.
 /** A NETWORK FROM A WORKED EXAMPLE (the practitioner, 2026-12-07: "We should also include Network outputs"): the example's
  *  own Network step `at` and every step it reads. Vega-Lite's gallery has no network, so these are Fieldwork's only. */
 const reproduceNetwork = (key, title, repo, workflow, at) => gallery.push({key, title, repo, workflow, at, network: true, steps: []});
+
+// CENSUS TABLES, read at a pinned commit (the practitioner, 2026-12-09: Kenya and Rwanda, "at the height of the HIV
+// pandemic and the most recent"). Not a worked example: the census-tables repository's own files, each with its provenance.
+const CENSUS = {repo: 'census-tables', commit: '9bff4698893bf3351943675cac5a6a23c3685100'};
+const censusTable = async (id, iso, label) => {
+  const file = `${iso}/age-sex-75plus.csv`;
+  const bytes = execFileSync('git', ['-C', join(examples, CENSUS.repo), 'show', `${CENSUS.commit}:${file}`]);
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  const settings = {keys: ['census', 'age'], valueField: 'persons', unit: 'persons', wide: {keys: ['census', 'age'], valueFields: ['male', 'female'], measureKey: 'sex'}};
+  const read = await tableFromFetched(new File([bytes], `age-sex-75plus-${iso}.csv`), settings);
+  const remote = {url: `https://raw.githubusercontent.com/digital-twin-ph/${CENSUS.repo}/${CENSUS.commit}/${file}`, sha256, bytes: bytes.length};
+  return node(id, 'table_input', {label, ...settings, keys: [...settings.wide.keys, settings.wide.measureKey], source: {filename: `age-sex-75plus-${iso}.csv`, bytes: bytes.length, sha256, rows: read.data.rows.length / 2}, remote,
+    data: read.data, ...(read.sourceTable ? {sourceTable: read.sourceTable} : {})});
+};
+/** A WORKFLOW OF FIELDWORK'S OWN, from files this example reads at a pinned commit rather than a worked example's steps. */
+const own = (key, title, build) => gallery.push({key, title, own: build, steps: []});
+own('census_pyramids', 'Population pyramids, side by side', async () => {
+  const ken = await censusTable('kenya', 'KEN', 'Kenya by age and sex, 1999 and 2019');
+  const rwa = await censusTable('rwanda', 'RWA', 'Rwanda by age and sex, 1991 and 2022');
+  const nodes = [ken, rwa,
+    node('both', 'append_rows', {label: 'Kenya and Rwanda together'}),
+    node('known', 'select_rows', {label: 'Age known', keyColumn: 'age', values: ['Unknown'], leaveOut: true}),
+    node('chart', 'chart_output', {label: 'Population pyramids, side by side', figure: 'pyramid', renderer: 'vega-lite', keyColumn: 'age', panelsBy: 'sex',
+      pyramidsBy: 'census', pyramidScale: 'percent',
+      chartTitle: 'Kenya and Rwanda by age and sex, near the height of HIV and at the latest census'})];
+  const edges = [{id: 'e1', from: 'kenya', to: 'both', port: 'records'}, {id: 'e2', from: 'rwanda', to: 'both', port: 'records_2'},
+    {id: 'e3', from: 'both', to: 'known', port: 'records'}, {id: 'e4', from: 'known', to: 'chart', port: 'records'}];
+  return {nodes, edges};
+});
 
 // AUTHORED RULES that compute one column from two, as an example's own rules do.
 const compute = (label, fields, column, left, operator, right) => node('compute', 'apply_ruleset', {label,
@@ -283,12 +313,22 @@ const ASK = {
   geo_rule: 'Which Kikuube landing is nearest across Lake Albert?',
   geo_repeat: 'Which streets reach Bunia’s hospital on foot, by source?',
   geo_line: 'How far is Nimule from Pakwach along the Albert Nile?',
+  census_pyramids: 'How did Kenya’s and Rwanda’s populations change between a census near the height of HIV and the latest?',
 };
 
 // THE WORKFLOWS, one per gallery example: the example's steps, any added, and the chart named after the gallery example.
 const project = 'charts-from-the-worked-examples';
 const workflows = [], taken = [], dictionaries = [], seen = new Set();
 for (const g of gallery) {
+  if (g.own) {
+    const {nodes, edges} = await g.own();
+    const key = `${project}/w${workflows.length + 1}`;
+    const doc = {schema: 'fieldwork/workflow/1', name: `${g.title}: ${ASK[g.key]}`, nodes, edges, projectId: project, workflowKey: key};
+    workflows.push({key, document: doc, gallery: g, figure: 'chart'});
+    taken.push({workflow: doc.name, vegaLite: null, from: CENSUS.repo, commit: CENSUS.commit, files: nodes.filter(n => n.type === 'table_input').map(n => n.params.remote.url),
+      stepsTaken: 0, stepsAdded: nodes.map(n => n.params.label)});
+    continue;
+  }
   const chain = upTo(g.repo, g.workflow, g.at);
   for (const d of bundleOf(g.repo).project.dictionaries ?? []) if (!seen.has(d.sha256)) { seen.add(d.sha256); dictionaries.push(d); }
   let last = g.at;

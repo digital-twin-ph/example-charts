@@ -92,6 +92,17 @@ Notes and a gallery; before it, a network wrote no note and could not be printed
 | 44 | Countries whose authors publish together | [Open-access field epidemiology](https://github.com/digital-twin-ph/example-2026-open-access-epi-journals/tree/2a3240db6e3f5d68b298395e8acdb079f00bb832): Which countries' authors publish open-access field epidemiology together? |
 | 45 | Who writes together in Eurosurveillance | [Open-access field epidemiology](https://github.com/digital-twin-ph/example-2026-open-access-epi-journals/tree/2a3240db6e3f5d68b298395e8acdb079f00bb832): Who writes together in Eurosurveillance? |
 
+## Population pyramids from the census tables
+
+Fieldwork's own, from [census-tables](https://github.com/digital-twin-ph/census-tables/tree/9bff4698893bf3351943675cac5a6a23c3685100)
+rather than a worked example: Kenya and Rwanda by age and sex, each at a census near the height of the HIV epidemic and at
+its latest census, one pyramid per census, each bar a percent of its own census's people. It needs Chart 0.31.0
+(Fieldwork 0.223) or later; before it, a pyramid could not be drawn once per census or on a percent scale.
+
+| | Workflow | Read from |
+| --- | --- | --- |
+| 46 | Population pyramids, side by side | `KEN/age-sex-75plus.csv` (Kenya 1999 and 2019) and `RWA/age-sex-75plus.csv` (Rwanda 1991 and 2022), every age from 75 summed into 75+; Unknown ages left out by Select rows |
+
 ## Not here yet
 
 Chart draws these; no worked example has the data for them yet:
@@ -107,13 +118,13 @@ Each one Chart or a step closes later is added here.
 
 | File | What it is |
 | --- | --- |
-| `fieldwork-project.json.gz` | The Fieldwork project: 45 workflows: 37 charts and 6 maps, one for each gallery example, and 2 networks |
-| `sources.json` | Which gallery example each workflow reproduces, the worked example and commit its steps were taken from, and the steps added |
+| `fieldwork-project.json.gz` | The Fieldwork project: 46 workflows: 37 charts and 6 maps, one for each gallery example, 2 networks, and the census pyramids |
+| `sources.json` | Which gallery example each workflow reproduces, the worked example and commit its steps were taken from, and the steps added; for the pyramids, the census-tables files and commit |
 | `scripts/build_project.mjs` | Builds the project from the examples at those commits with Fieldwork's own modules, and runs every workflow before writing |
 | `provenance.json` | What was run, when, and with which versions |
 | `NOTICE.txt` | The terms of each example's data, which every workflow taken from it keeps |
 
-To build it again, with Fieldwork built and the example repositories checked out side by side:
+To build it again, with Fieldwork built and the example repositories and census-tables checked out side by side:
 
 ```sh
 node scripts/build_project.mjs <Fieldwork, built> <the folder holding the example repositories>

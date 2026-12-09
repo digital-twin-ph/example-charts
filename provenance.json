@@ -1,22 +1,22 @@
 {
- "what": "Vega-Lite's example gallery: 37 of the 39 examples Fieldwork's Chart draws, or draws after a step, and six of its maps drawn by Map, each from a worked example's own data and steps; and two networks drawn by Network, which the gallery has none of.",
+ "what": "Vega-Lite's example gallery: 37 of the 39 examples Fieldwork's Chart draws, or draws after a step, and six of its maps drawn by Map, each from a worked example's own data and steps; two networks drawn by Network, which the gallery has none of; and Kenya's and Rwanda's census pyramids from census-tables.",
  "project": {
   "by": "scripts/build_project.mjs",
   "fieldwork": {
    "repository": "https://github.com/fieldwork-app/fieldwork",
-   "commit": "1abde70b",
-   "version": "0.222.0 (in development)"
+   "commit": "361c31da",
+   "version": "0.223.0 (in development)"
   },
   "built": "2026-12-09",
   "file": "fieldwork-project.json.gz",
-  "sha256": "15d4b20f324a3e139049680a433c40e1d620bf26e81c568faf8e68f37219ca27",
+  "sha256": "36e49ba3214fae3543280a1dc26f96682a37d0c9101510c98d3c648bb7fcafee",
   "sources": "sources.json",
-  "run": "Every workflow run with Fieldwork's own modules before the project was written: 45 of 45 finished."
+  "run": "Every workflow run with Fieldwork's own modules before the project was written: 46 of 46 finished."
  },
  "licence": "NOTICE.txt",
  "doesNotEstablish": "That each chart is a good choice for its data, or matches its gallery example in every detail: the form is the gallery's, the styling Fieldwork's. Nor that every figure is legible at half width: experiment 244 measured the smallest print of half-width charts as small, and that is open in Fieldwork.",
  "gallery": {
-  "seen": "2026-12-07, Chromium, Fieldwork 444e0ba1 served locally from the 0.219 worktree: the project imported, all 40 workflows run from the Notes tab (40 ran), and the gallery showed Figures 1 to 40, the six maps as 33 to 38 and the two networks as 39 and 40. The 45-workflow project built 2026-12-09 has not been seen in the gallery yet.",
+  "seen": "2026-12-07, Chromium, Fieldwork 444e0ba1 served locally from the 0.219 worktree: the project imported, all 40 workflows run from the Notes tab (40 ran), and the gallery showed Figures 1 to 40, the six maps as 33 to 38 and the two networks as 39 and 40. The 46-workflow project built 2026-12-09 has not been seen in the gallery yet; its census pyramids were imported alone and run in Chromium against Fieldwork 361c31da (tests/census-pyramids-side-by-side.browser.mjs): four pyramids, 128 bars.",
   "not": "WebKit, a phone, or the published site."
  }
 }

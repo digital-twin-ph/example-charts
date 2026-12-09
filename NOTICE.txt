@@ -55,3 +55,10 @@ Street networks: three sources, and routes across a border (example-2026-drc-str
   Bunia's hospital from OpenStreetMap, ODbL 1.0. Boundaries from geoBoundaries: Uganda from OpenStreetMap via
   Wambacher, ODbL 1.0; Bunia from the Referentiel Geographique Commun, OCHA DR Congo, CC BY 3.0 IGO. The landings'
   places and the reports that name them are listed in that example's DATA-NOTES.md.
+
+Kenya and Rwanda by age and sex (census-tables, commit 9bff469)
+  Kenya 1999 and 2019, Rwanda 1991: United Nations Statistics Division, UNdata, Population by age, sex and urban/rural
+  residence. UNdata's terms: may be copied freely, duplicated and further distributed provided that UNdata is cited as
+  the reference (https://data.un.org/Host.aspx?Content=UNdataUse).
+  Rwanda 2022: National Institute of Statistics of Rwanda, Fifth Population and Housing Census 2022, Main Indicators,
+  Table 5. CC-BY-4.0.

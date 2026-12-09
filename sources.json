@@ -67,6 +67,24 @@
  ],
  "workflows": [
   {
+   "workflow": "Population pyramids, side by side: How did Kenya’s and Rwanda’s populations change between a census near the height of HIV and the latest?",
+   "vegaLite": null,
+   "from": "census-tables",
+   "commit": "9bff4698893bf3351943675cac5a6a23c3685100",
+   "files": [
+    "https://raw.githubusercontent.com/digital-twin-ph/census-tables/9bff4698893bf3351943675cac5a6a23c3685100/KEN/age-sex-75plus.csv",
+    "https://raw.githubusercontent.com/digital-twin-ph/census-tables/9bff4698893bf3351943675cac5a6a23c3685100/RWA/age-sex-75plus.csv"
+   ],
+   "stepsTaken": 0,
+   "stepsAdded": [
+    "Kenya by age and sex, 1999 and 2019",
+    "Rwanda by age and sex, 1991 and 2022",
+    "Kenya and Rwanda together",
+    "Age known",
+    "Population pyramids, side by side"
+   ]
+  },
+  {
    "workflow": "Simple Bar Chart: How many MERS cases were reported each week?",
    "vegaLite": {
     "example": "bar",
