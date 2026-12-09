@@ -7,13 +7,15 @@ gallery, so its **Notes** tab shows every chart, map and network on one page, ea
 came from.
 
 Fieldwork's [chart gallery inventory](https://github.com/fieldwork-app/fieldwork/blob/main/docs/audits/chart-gallery-inventory.md)
-marks 34 gallery examples that Chart draws, or draws after a step. **32 are here.** The other 2 are listed below,
-with 5 that were marked as drawn after a step and turned out to need a step Fieldwork does not have. Six of the
+marks 39 gallery examples that Chart draws, or draws after a step. **37 are here.** The other 2 are listed below. Six of the
 gallery's maps are here too, drawn by Map: see [Maps](#maps).
 
 Numbers 26 to 30 need Chart 0.29.0 (Fieldwork 0.219) or later: 26 and 27 draw a line across the chart, 28 shades the
 outbreak and the measles cluster the example seeded, and 29 and 30 draw a line through the values. An earlier Chart
 draws them without those lines and periods.
+
+Numbers 33 to 37 need Fieldwork 0.222 or later: Total within groups puts each group's value beside every row (33 to 35),
+and Select rows keeps the first rows by a value (36 and 37). Before it, these were gaps in the inventory.
 
 Each workflow is a worked example's own steps, copied from that example at the commit named in `sources.json`, up to
 the table the chart needs. Where the example's table is not yet the gallery example's shape, a step is added after them,
@@ -53,25 +55,30 @@ named in the last column.
 | 30 | [Layering Averages over Raw Values](https://vega.github.io/vega-lite/examples/layer_line_mean_point_raw.html) | [MERS in South Korea, 2015](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7): Did it come in waves? | Cases by day of onset |
 | 31 | [Lookup](https://vega.github.io/vega-lite/examples/lookup.html) | [South London, 1854](https://github.com/digital-twin-ph/example-1855-cholera-south-london/tree/37fb5715df900711da75428105ef6c0234b1a5b0): How did cholera in 1854 compare with 1849? | — |
 | 32 | [Error Bars Showing Confidence Interval](https://vega.github.io/vega-lite/examples/layer_point_errorbar_ci.html) | [Salmonella in Germany, 2021](https://github.com/digital-twin-ph/example-2021-salmonella-germany/tree/10e03829a6b9a7efdb1dea3274f2e12a422a671a): Adjusted for age and sex, is Galia melon still the answer? | — |
+| 33 | [Calculate Difference from Average](https://vega.github.io/vega-lite/examples/joinaggregate_mean_difference.html) | [South London, 1854](https://github.com/digital-twin-ph/example-1855-cholera-south-london/tree/37fb5715df900711da75428105ef6c0234b1a5b0): How many died per 1,000 people in each sub-district? | The mean beside each sub-district, The rate less the mean, The difference, one per sub-district |
+| 34 | [Calculate Difference from Annual Average](https://vega.github.io/vega-lite/examples/joinaggregate_mean_difference_by_year.html) | [Syndromic surveillance, 2026](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b): How do the methods differ? | Visits by syndrome and facility, Each facility’s mean beside its syndromes, Visits less the facility’s mean, The difference, one per syndrome and facility |
+| 35 | [Calculate Residuals](https://vega.github.io/vega-lite/examples/joinaggregate_residual_graph.html) | [Syndromic surveillance, 2026](https://github.com/digital-twin-ph/example-2026-syndromic-surveillance/tree/9c09950378258992c7ee910047e6aca56b726b6b): How do the methods differ? | Visits by week, The weekly mean beside each week, Visits less the mean, The difference, one per week |
+| 36 | [Top-K Items](https://vega.github.io/vega-lite/examples/window_top_k.html) | [Salmonella in Germany, 2021](https://github.com/digital-twin-ph/example-2021-salmonella-germany/tree/10e03829a6b9a7efdb1dea3274f2e12a422a671a): Where did the cases live? | The five with the most cases |
+| 37 | [Bar Chart Showing Argmax Value](https://vega.github.io/vega-lite/examples/bar_argmax.html) | [MERS in South Korea, 2015](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7): Who spread it, and how fast? | Cases each case infected, in each setting, The most in each setting |
 
 ## Maps
 
 Vega-Lite's gallery draws maps too. Fieldwork draws them with Map, not Chart, so the inventory marks them Elsewhere.
 Each workflow here is a worked example's own map, copied with every step before it and not changed; the gallery
-example it stands for is the one whose form it shares. Number 38 needs Fieldwork 0.219 or later to run from
+example it stands for is the one whose form it shares. Number 43 needs Fieldwork 0.219 or later to run from
 the Notes tab's **Run workflows**: before it, a network built from a line layer was taken to be waiting for a
 download, and was skipped.
 
 | | Gallery example | Taken from |
 | --- | --- | --- |
-| 33 | [Choropleth of Unemployment Rate per County](https://vega.github.io/vega-lite/examples/geo_choropleth.html) | [Nigeria’s immunization coverage](https://github.com/digital-twin-ph/example-2024-nigeria-immunization/tree/e814f3dc79ae4835e7b190065ad4835d1542cf48): Where is DTP1 coverage lowest? |
-| 34 | [One Dot per Zipcode in the U.S.](https://vega.github.io/vega-lite/examples/geo_circle.html) | [MERS in South Korea, 2015](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7): Where were the cases in hospital? |
-| 35 | [One Dot per Airport in the U.S. Overlayed on Geoshape](https://vega.github.io/vega-lite/examples/geo_layer.html) | [Oswego, 1940](https://github.com/digital-twin-ph/example-1940-oswego-church-supper/tree/55d074c10d3181400b24d6db20719246d356c586): Where was the church supper? |
-| 36 | [Rules (line segments) Connecting SEA to every Airport Reachable via Direct Flights](https://vega.github.io/vega-lite/examples/geo_rule.html) | [Street networks](https://github.com/digital-twin-ph/example-2026-drc-street-networks/tree/d56025bae15a8c66ee50d5ec069d1aed6ae34b58): From Tchomia, Kasenyi and Mahagi Port, which Kikuube landing is nearest across the lake, and how far? |
-| 37 | [Three Choropleths Representing Disjoint Data from the Same Table](https://vega.github.io/vega-lite/examples/geo_repeat.html) | [Street networks](https://github.com/digital-twin-ph/example-2026-drc-street-networks/tree/d56025bae15a8c66ee50d5ec069d1aed6ae34b58): Which streets reach Bunia’s hospital on foot, by source? |
-| 38 | [Line between Airports in the U.S.](https://vega.github.io/vega-lite/examples/geo_line.html) | [Street networks](https://github.com/digital-twin-ph/example-2026-drc-street-networks/tree/d56025bae15a8c66ee50d5ec069d1aed6ae34b58): How far is Nimule from Pakwach along the Albert Nile? |
+| 38 | [Choropleth of Unemployment Rate per County](https://vega.github.io/vega-lite/examples/geo_choropleth.html) | [Nigeria’s immunization coverage](https://github.com/digital-twin-ph/example-2024-nigeria-immunization/tree/e814f3dc79ae4835e7b190065ad4835d1542cf48): Where is DTP1 coverage lowest? |
+| 39 | [One Dot per Zipcode in the U.S.](https://vega.github.io/vega-lite/examples/geo_circle.html) | [MERS in South Korea, 2015](https://github.com/digital-twin-ph/example-2015-mers-korea/tree/a73d2336205744c8716dc6eedb7c8988d65557a7): Where were the cases in hospital? |
+| 40 | [One Dot per Airport in the U.S. Overlayed on Geoshape](https://vega.github.io/vega-lite/examples/geo_layer.html) | [Oswego, 1940](https://github.com/digital-twin-ph/example-1940-oswego-church-supper/tree/55d074c10d3181400b24d6db20719246d356c586): Where was the church supper? |
+| 41 | [Rules (line segments) Connecting SEA to every Airport Reachable via Direct Flights](https://vega.github.io/vega-lite/examples/geo_rule.html) | [Street networks](https://github.com/digital-twin-ph/example-2026-drc-street-networks/tree/d56025bae15a8c66ee50d5ec069d1aed6ae34b58): From Tchomia, Kasenyi and Mahagi Port, which Kikuube landing is nearest across the lake, and how far? |
+| 42 | [Three Choropleths Representing Disjoint Data from the Same Table](https://vega.github.io/vega-lite/examples/geo_repeat.html) | [Street networks](https://github.com/digital-twin-ph/example-2026-drc-street-networks/tree/d56025bae15a8c66ee50d5ec069d1aed6ae34b58): Which streets reach Bunia’s hospital on foot, by source? |
+| 43 | [Line between Airports in the U.S.](https://vega.github.io/vega-lite/examples/geo_line.html) | [Street networks](https://github.com/digital-twin-ph/example-2026-drc-street-networks/tree/d56025bae15a8c66ee50d5ec069d1aed6ae34b58): How far is Nimule from Pakwach along the Albert Nile? |
 
-Number 37 was to be the census example's Rwanda map, four sources side by side. Its steps read raster windows that
+Number 42 was to be the census example's Rwanda map, four sources side by side. Its steps read raster windows that
 the browser keeps, which the build here, run outside a browser, cannot, so Bunia's streets by source stand in.
 
 ## Networks
@@ -82,8 +89,8 @@ Notes and a gallery; before it, a network wrote no note and could not be printed
 
 | | Network | Taken from |
 | --- | --- | --- |
-| 39 | Countries whose authors publish together | [Open-access field epidemiology](https://github.com/digital-twin-ph/example-2026-open-access-epi-journals/tree/2a3240db6e3f5d68b298395e8acdb079f00bb832): Which countries' authors publish open-access field epidemiology together? |
-| 40 | Who writes together in Eurosurveillance | [Open-access field epidemiology](https://github.com/digital-twin-ph/example-2026-open-access-epi-journals/tree/2a3240db6e3f5d68b298395e8acdb079f00bb832): Who writes together in Eurosurveillance? |
+| 44 | Countries whose authors publish together | [Open-access field epidemiology](https://github.com/digital-twin-ph/example-2026-open-access-epi-journals/tree/2a3240db6e3f5d68b298395e8acdb079f00bb832): Which countries' authors publish open-access field epidemiology together? |
+| 45 | Who writes together in Eurosurveillance | [Open-access field epidemiology](https://github.com/digital-twin-ph/example-2026-open-access-epi-journals/tree/2a3240db6e3f5d68b298395e8acdb079f00bb832): Who writes together in Eurosurveillance? |
 
 ## Not here yet
 
@@ -94,23 +101,13 @@ Chart draws these; no worked example has the data for them yet:
 | [Line Chart with Confidence Interval Band](https://vega.github.io/vega-lite/examples/layer_line_errorband_ci.html) | the one worked example that draws it, the dengue lag-response, needs satellite steps that do not run here |
 | [Scatterplot with Null Values in Grey](https://vega.github.io/vega-lite/examples/point_invalid_color.html) | Chart draws it; no worked example's table has two columns of numbers and a third with empty cells to shade by |
 
-These need a step Fieldwork does not have, and are now gaps in the inventory:
-
-| Gallery example | What stands in the way |
-| --- | --- |
-| [Difference from Average](https://vega.github.io/vega-lite/examples/joinaggregate_mean_difference.html) | no step puts a group's mean beside each of its rows |
-| [Difference from Annual Average](https://vega.github.io/vega-lite/examples/joinaggregate_mean_difference_by_year.html) | as above, within each year |
-| [Residual Graph](https://vega.github.io/vega-lite/examples/joinaggregate_residual_graph.html) | Regression does not give each row's residual |
-| [Top-K Items](https://vega.github.io/vega-lite/examples/window_top_k.html) | no step keeps the first *n* rows by a value |
-| [Argmax](https://vega.github.io/vega-lite/examples/bar_argmax.html) | no step names the row with the largest value in each group |
-
 Each one Chart or a step closes later is added here.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `fieldwork-project.json.gz` | The Fieldwork project: 40 workflows: 32 charts and 6 maps, one for each gallery example, and 2 networks |
+| `fieldwork-project.json.gz` | The Fieldwork project: 45 workflows: 37 charts and 6 maps, one for each gallery example, and 2 networks |
 | `sources.json` | Which gallery example each workflow reproduces, the worked example and commit its steps were taken from, and the steps added |
 | `scripts/build_project.mjs` | Builds the project from the examples at those commits with Fieldwork's own modules, and runs every workflow before writing |
 | `provenance.json` | What was run, when, and with which versions |

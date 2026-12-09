@@ -195,6 +195,37 @@ reproduce('lookup', 'Lookup', SL, XII[0], 'select_rows-1793490592655', {copy: 'c
 reproduce('layer_point_errorbar_ci', 'Error Bars Showing Confidence Interval', SAL, 'Adjusted for age and sex, is Galia melon still the answer?', 'regression-1793810617601',
   {chartTitle: 'Galia melon and Salmonella Braenderup, odds ratios adjusted for age group and sex'});
 
+// Shaped by the steps Fieldwork gained in 0.222 (the practitioner, 2026-12-09): each row beside its group's value, in
+// Total within groups, and the first rows by a number, in Select rows. These five were gaps until then.
+const besideMean = (label, by) => node('mean', 'group_table', {label, by, aggregate: 'mean', beside: true});
+const less = (label, value, mean, column) => compute(label, [[value, 'fwa:value', ''], [mean, 'fwa:mean', '']], column,
+  {field: 'fwa:value'}, 'minus', {field: 'fwa:mean'});
+const asValue = (label, by, column) => node('as-value', 'group_table', {label, by, aggregate: 'sum', total: column});
+reproduce('joinaggregate_mean_difference', 'Calculate Difference from Average', SL, RATE[0], RATE[1],
+  {keyColumn: 'sub_district', chartTitle: 'Cholera deaths per 1,000, each sub-district less the mean of all, South London, 1854', yAxisTitle: 'Per 1,000, less the mean'},
+  [besideMean('The mean beside each sub-district', []),
+    less('The rate less the mean', 'per 1,000 people', 'mean of per 1,000 people over all rows', 'difference from the mean'),
+    asValue('The difference, one per sub-district', ['sub_district'], 'difference from the mean')]);
+reproduce('joinaggregate_mean_difference_by_year', 'Calculate Difference from Annual Average', SYN, ...VISITS,
+  {keyColumn: 'syndrome', panelsBy: 'facility', chartTitle: 'Visits by syndrome, less the mean of their facility, January to June 2026', yAxisTitle: 'Visits, less the facility’s mean'},
+  [node('by-cell', 'group_table', {label: 'Visits by syndrome and facility', by: ['facility', 'syndrome'], aggregate: 'count'}),
+    node('mean', 'group_table', {label: 'Each facility’s mean beside its syndromes', by: ['facility'], aggregate: 'mean', beside: true}),
+    less('Visits less the facility’s mean', 'rows', 'mean of rows within facility', 'difference from the mean'),
+    asValue('The difference, one per syndrome and facility', ['facility', 'syndrome'], 'difference from the mean')]);
+reproduce('joinaggregate_residual_graph', 'Calculate Residuals', SYN, ...VISITS,
+  {mark: 'point', chartTitle: 'Emergency department visits each week, less the weekly mean, January to June 2026', yAxisTitle: 'Visits, less the mean'},
+  [node('by-week', 'case_series', {label: 'Visits by week', source: 'table', dateField: 'date', dateKind: 'other', period: 'week', rowAsCase: true, caseId: 'visit_id'}),
+    besideMean('The weekly mean beside each week', []),
+    less('Visits less the mean', 'cases', 'mean of cases over all rows', 'difference from the mean'),
+    asValue('The difference, one per week', ['period'], 'difference from the mean')]);
+reproduce('window_top_k', 'Top-K Items', SAL, 'Where did the cases live?', 'group_table-1794800000025',
+  {keyColumn: 'iso', chartTitle: 'The five federal states with the most Salmonella Braenderup cases, Germany, 2021', xAxisTitle: 'Federal state (ISO 3166-2)'},
+  [node('top', 'select_rows', {label: 'The five with the most cases', keyColumn: 'cases', values: [], first: {n: 5, by: 'cases', order: 'largest'}})]);
+reproduce('bar_argmax', 'Bar Chart Showing Argmax Value', MERS, 'Who spread it, and how fast?', 'table_input-1794679937638',
+  {keyColumn: 'from', panelsBy: 'exposure', chartTitle: 'In each setting, the MERS case who infected the most others, South Korea, 2015', yAxisTitle: 'Cases infected'},
+  [node('by-source', 'group_table', {label: 'Cases each case infected, in each setting', by: ['exposure', 'from'], aggregate: 'count'}),
+    node('top', 'select_rows', {label: 'The most in each setting', keyColumn: 'rows', values: [], first: {n: 1, by: 'rows', order: 'largest', within: ['exposure']}})]);
+
 // Maps: the gallery's map examples, each a worked example's own map as Map draws it. Its Rwanda census map was the
 // first choice for geo_repeat; it reads raster windows from the browser's local storage, which this build, run in Node,
 // does not have, so Bunia's streets by source stand in (2026-12-07).
@@ -241,6 +272,11 @@ const ASK = {
   layer_falkensee: 'Did the seeded outbreak and measles cluster show in the daily visits?',
   layer_line_rolling_mean_point_raw: 'How did MERS onsets rise and fall, smoothed over a week?',
   layer_line_mean_point_raw: 'How many MERS cases fell ill on an average day of each week?',
+  joinaggregate_mean_difference: 'Which sub-districts died more or less than the mean?',
+  joinaggregate_mean_difference_by_year: 'Which syndromes came more or less than their facility’s mean?',
+  joinaggregate_residual_graph: 'Which weeks had more or fewer visits than the mean?',
+  window_top_k: 'Which five federal states had the most cases?',
+  bar_argmax: 'In each setting, who infected the most others?',
   geo_choropleth: 'Where is DTP1 coverage lowest?',
   geo_circle: 'Where were the MERS cases in hospital?',
   geo_layer: 'Where was the church supper?',

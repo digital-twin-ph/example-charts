@@ -517,6 +517,90 @@
    "stepsAdded": []
   },
   {
+   "workflow": "Calculate Difference from Average: Which sub-districts died more or less than the mean?",
+   "vegaLite": {
+    "example": "joinaggregate_mean_difference",
+    "title": "Calculate Difference from Average",
+    "url": "https://vega.github.io/vega-lite/examples/joinaggregate_mean_difference.html"
+   },
+   "from": "example-1855-cholera-south-london",
+   "commit": "37fb5715df900711da75428105ef6c0234b1a5b0",
+   "workflowTaken": "How many died per 1,000 people in each sub-district?",
+   "stepsTaken": 2,
+   "stepsAdded": [
+    "The mean beside each sub-district",
+    "The rate less the mean",
+    "The difference, one per sub-district"
+   ]
+  },
+  {
+   "workflow": "Calculate Difference from Annual Average: Which syndromes came more or less than their facility’s mean?",
+   "vegaLite": {
+    "example": "joinaggregate_mean_difference_by_year",
+    "title": "Calculate Difference from Annual Average",
+    "url": "https://vega.github.io/vega-lite/examples/joinaggregate_mean_difference_by_year.html"
+   },
+   "from": "example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "workflowTaken": "How do the methods differ?",
+   "stepsTaken": 2,
+   "stepsAdded": [
+    "Visits by syndrome and facility",
+    "Each facility’s mean beside its syndromes",
+    "Visits less the facility’s mean",
+    "The difference, one per syndrome and facility"
+   ]
+  },
+  {
+   "workflow": "Calculate Residuals: Which weeks had more or fewer visits than the mean?",
+   "vegaLite": {
+    "example": "joinaggregate_residual_graph",
+    "title": "Calculate Residuals",
+    "url": "https://vega.github.io/vega-lite/examples/joinaggregate_residual_graph.html"
+   },
+   "from": "example-2026-syndromic-surveillance",
+   "commit": "9c09950378258992c7ee910047e6aca56b726b6b",
+   "workflowTaken": "How do the methods differ?",
+   "stepsTaken": 2,
+   "stepsAdded": [
+    "Visits by week",
+    "The weekly mean beside each week",
+    "Visits less the mean",
+    "The difference, one per week"
+   ]
+  },
+  {
+   "workflow": "Top-K Items: Which five federal states had the most cases?",
+   "vegaLite": {
+    "example": "window_top_k",
+    "title": "Top-K Items",
+    "url": "https://vega.github.io/vega-lite/examples/window_top_k.html"
+   },
+   "from": "example-2021-salmonella-germany",
+   "commit": "10e03829a6b9a7efdb1dea3274f2e12a422a671a",
+   "workflowTaken": "Where did the cases live?",
+   "stepsTaken": 6,
+   "stepsAdded": [
+    "The five with the most cases"
+   ]
+  },
+  {
+   "workflow": "Bar Chart Showing Argmax Value: In each setting, who infected the most others?",
+   "vegaLite": {
+    "example": "bar_argmax",
+    "title": "Bar Chart Showing Argmax Value",
+    "url": "https://vega.github.io/vega-lite/examples/bar_argmax.html"
+   },
+   "from": "example-2015-mers-korea",
+   "commit": "a73d2336205744c8716dc6eedb7c8988d65557a7",
+   "workflowTaken": "Who spread it, and how fast?",
+   "stepsTaken": 1,
+   "stepsAdded": [
+    "Cases each case infected, in each setting",
+    "The most in each setting"
+   ]
+  },
+  {
    "workflow": "Choropleth of Unemployment Rate per County: Where is DTP1 coverage lowest?",
    "vegaLite": {
     "example": "geo_choropleth",

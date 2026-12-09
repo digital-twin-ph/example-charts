@@ -1,22 +1,22 @@
 {
- "what": "Vega-Lite's example gallery: 32 of the 34 examples Fieldwork's Chart draws, and six of its maps drawn by Map, each from a worked example's own data and steps; and two networks drawn by Network, which the gallery has none of.",
+ "what": "Vega-Lite's example gallery: 37 of the 39 examples Fieldwork's Chart draws, or draws after a step, and six of its maps drawn by Map, each from a worked example's own data and steps; and two networks drawn by Network, which the gallery has none of.",
  "project": {
   "by": "scripts/build_project.mjs",
   "fieldwork": {
    "repository": "https://github.com/fieldwork-app/fieldwork",
-   "commit": "444e0ba1",
-   "version": "0.219.0 (in development)"
+   "commit": "1abde70b",
+   "version": "0.222.0 (in development)"
   },
-  "built": "2026-12-07",
+  "built": "2026-12-09",
   "file": "fieldwork-project.json.gz",
-  "sha256": "cdec09543d21040078c5434cd6380045caefee0c505107188d48f9ce9b0fb364",
+  "sha256": "15d4b20f324a3e139049680a433c40e1d620bf26e81c568faf8e68f37219ca27",
   "sources": "sources.json",
-  "run": "Every workflow run with Fieldwork's own modules before the project was written: 40 of 40 finished."
+  "run": "Every workflow run with Fieldwork's own modules before the project was written: 45 of 45 finished."
  },
  "licence": "NOTICE.txt",
  "doesNotEstablish": "That each chart is a good choice for its data, or matches its gallery example in every detail: the form is the gallery's, the styling Fieldwork's. Nor that every figure is legible at half width: experiment 244 measured the smallest print of half-width charts as small, and that is open in Fieldwork.",
  "gallery": {
-  "seen": "2026-12-07, Chromium, Fieldwork 444e0ba1 served locally from the 0.219 worktree: the project imported, all 40 workflows run from the Notes tab (40 ran), and the gallery showed Figures 1 to 40, the six maps as 33 to 38 and the two networks as 39 and 40.",
+  "seen": "2026-12-07, Chromium, Fieldwork 444e0ba1 served locally from the 0.219 worktree: the project imported, all 40 workflows run from the Notes tab (40 ran), and the gallery showed Figures 1 to 40, the six maps as 33 to 38 and the two networks as 39 and 40. The 45-workflow project built 2026-12-09 has not been seen in the gallery yet.",
   "not": "WebKit, a phone, or the published site."
  }
 }
