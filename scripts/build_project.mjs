@@ -38,6 +38,7 @@ const AT = {
   'example-2026-drc-street-networks': 'd56025bae15a8c66ee50d5ec069d1aed6ae34b58',
   'example-2026-open-access-epi-journals': '2a3240db6e3f5d68b298395e8acdb079f00bb832',
   'example-2026-syndromic-surveillance': '9c09950378258992c7ee910047e6aca56b726b6b',
+  'example-2026-sea-level-rise-philippines': 'a84f43fd1928e6ac5059666fb267c71fa0c422ba',
 };
 const read = new Map();
 const bundleOf = repo => {
@@ -97,19 +98,6 @@ const censusTable = async (id, iso, label) => {
 };
 /** A WORKFLOW OF FIELDWORK'S OWN, from files this example reads at a pinned commit rather than a worked example's steps. */
 const own = (key, title, build) => gallery.push({key, title, own: build, steps: []});
-own('census_pyramids', 'Population pyramids, side by side', async () => {
-  const ken = await censusTable('kenya', 'KEN', 'Kenya by age and sex, 1999 and 2019');
-  const rwa = await censusTable('rwanda', 'RWA', 'Rwanda by age and sex, 1991 and 2022');
-  const nodes = [ken, rwa,
-    node('both', 'append_rows', {label: 'Kenya and Rwanda together'}),
-    node('known', 'select_rows', {label: 'Age known', keyColumn: 'age', values: ['Unknown'], leaveOut: true}),
-    node('chart', 'chart_output', {label: 'Population pyramids, side by side', figure: 'pyramid', renderer: 'vega-lite', keyColumn: 'age', panelsBy: 'sex',
-      pyramidsBy: 'census', pyramidScale: 'percent',
-      chartTitle: 'Kenya and Rwanda by age and sex, near the height of HIV and at the latest census'})];
-  const edges = [{id: 'e1', from: 'kenya', to: 'both', port: 'records'}, {id: 'e2', from: 'rwanda', to: 'both', port: 'records_2'},
-    {id: 'e3', from: 'both', to: 'known', port: 'records'}, {id: 'e4', from: 'known', to: 'chart', port: 'records'}];
-  return {nodes, edges};
-});
 
 // AUTHORED RULES that compute one column from two, as an example's own rules do.
 const compute = (label, fields, column, left, operator, right) => node('compute', 'apply_ruleset', {label,
@@ -120,7 +108,8 @@ const compute = (label, fields, column, left, operator, right) => node('compute'
 
 const SL = 'example-1855-cholera-south-london', OS = 'example-1940-oswego-church-supper', MERS = 'example-2015-mers-korea',
   SAL = 'example-2021-salmonella-germany', NG = 'example-2024-nigeria-immunization', EB = 'example-2026-drc-ebola',
-  SYN = 'example-2026-syndromic-surveillance', ST = 'example-2026-drc-street-networks';
+  SYN = 'example-2026-syndromic-surveillance', ST = 'example-2026-drc-street-networks',
+  SLR = 'example-2026-sea-level-rise-philippines';
 const RATE = ['How many died per 1,000 people in each sub-district?', 'mortality'];
 const XII = ['How did cholera in 1854 compare with 1849?', 'table-xii'];
 const KDCA = ['Who were the 185 cases KDCA confirmed?'];
@@ -224,6 +213,11 @@ reproduce('layer_line_mean_point_raw', 'Layering Averages over Raw Values', MERS
 reproduce('lookup', 'Lookup', SL, XII[0], 'select_rows-1793490592655', {copy: 'chart_output-1793490594441'});
 reproduce('layer_point_errorbar_ci', 'Error Bars Showing Confidence Interval', SAL, 'Adjusted for age and sex, is Galia melon still the answer?', 'regression-1793810617601',
   {chartTitle: 'Galia melon and Salmonella Braenderup, odds ratios adjusted for age group and sex'});
+// THE MIDDLE LINE AND ITS RANGE (Chart 0.34.0; the practitioner, 2026-12-15: "We should update the gallery with new maps
+// and charts"): the sea-level example's eighth workflow, each scenario's median and likely range every decade to 2150.
+reproduce('layer_line_errorband_ci', 'Line Chart with Confidence Interval Band', SLR,
+  'How does Manila’s projected rise grow, decade by decade, in each scenario?', 'select_rows-1797373300895',
+  {copy: 'chart_output-1797373303030'});
 
 // Shaped by the steps Fieldwork gained in 0.222 (the practitioner, 2026-12-09): each row beside its group's value, in
 // Total within groups, and the first rows by a number, in Select rows. These five were gaps until then.
@@ -267,11 +261,39 @@ reproduceMap('geo_rule', 'Rules (line segments) Connecting SEA to every Airport 
 reproduceMap('geo_repeat', 'Three Choropleths Representing Disjoint Data from the Same Table', ST, 'Which streets reach Bunia\'s hospital on foot, by source?', 'map');
 reproduceMap('geo_line', 'Line between Airports in the U.S.', ST, 'How far is Nimule from Pakwach along the Albert Nile?', 'map');
 
+// MAPS OF FIELDWORK'S OWN, as Vega-Lite's gallery has none like them (the practitioner, 2026-12-15: "We should update the
+// gallery with new maps and charts"): ColorBrewer's colours at a number of classes other than five (Map 0.65.0), and a
+// map diverging at a centre (Map 0.64.0).
+const ownMap = (key, title, repo, workflow, at, settings = {}) => gallery.push({key, title, repo, workflow, at, map: settings, fieldworkOnly: true, steps: []});
+ownMap('map_seven_classes', 'Seven classes at values given', NG, 'Where is DTP1 coverage lowest?', 'map_output-1793748678420',
+  // Coverage is a share, 0 to 1: 109, 61, 92, 90, 108, 173 and 141 of the 774 LGAs in the seven classes.
+  {polygonClasses: {by: 'at', at: [0.4, 0.5, 0.6, 0.7, 0.8, 0.9]}});
+ownMap('map_diverging', 'Diverging at a centre', NG, 'What changed from 2005 to 2024?', 'map_output-1793748712970',
+  {polygonClasses: {by: 'diverging', centre: 0}});
+// NOT YET: the sea level's contours with the ground below them in Blues (the sea-level example's fifth workflow). Its
+// rasters are kept in the browser's storage, which this build, run in Node, does not have (2026-12-15), as Rwanda's were.
+
 // Networks: Fieldwork's own, as Vega-Lite's gallery has none. The open-access example's two, drawn by its Network steps.
 const OA = 'example-2026-open-access-epi-journals';
 const OA_W = 'Which journals publish open-access field epidemiology, how many works a year, and where are their authors?';
 reproduceNetwork('network_countries', 'Countries whose authors publish together', OA, OA_W, 'network_output-1797000017000');
 reproduceNetwork('network_coauthors', 'Who writes together in Eurosurveillance', OA, OA_W, 'network_output-1797000023000');
+
+// THE CENSUS PYRAMIDS LAST, as the README numbers them (2026-12-15: they were built first, so every number from 1 to 46
+// in the README was one less than the Notes tab's).
+own('census_pyramids', 'Population pyramids, side by side', async () => {
+  const ken = await censusTable('kenya', 'KEN', 'Kenya by age and sex, 1999 and 2019');
+  const rwa = await censusTable('rwanda', 'RWA', 'Rwanda by age and sex, 1991 and 2022');
+  const nodes = [ken, rwa,
+    node('both', 'append_rows', {label: 'Kenya and Rwanda together'}),
+    node('known', 'select_rows', {label: 'Age known', keyColumn: 'age', values: ['Unknown'], leaveOut: true}),
+    node('chart', 'chart_output', {label: 'Population pyramids, side by side', figure: 'pyramid', renderer: 'vega-lite', keyColumn: 'age', panelsBy: 'sex',
+      pyramidsBy: 'census', pyramidScale: 'percent',
+      chartTitle: 'Kenya and Rwanda by age and sex, near the height of HIV and at the latest census'})];
+  const edges = [{id: 'e1', from: 'kenya', to: 'both', port: 'records'}, {id: 'e2', from: 'rwanda', to: 'both', port: 'records_2'},
+    {id: 'e3', from: 'both', to: 'known', port: 'records'}, {id: 'e4', from: 'known', to: 'chart', port: 'records'}];
+  return {nodes, edges};
+});
 
 // THE QUESTION EACH ANSWERS. A worked example's workflow is named for the question it answers (the practitioner,
 // 2026-11-15), so each is named for its gallery example and its question. Where none is given here, the chart answers
@@ -294,6 +316,9 @@ const ASK = {
   line_color_halo: 'When did each generation of MERS cases fall ill?',
   network_countries: 'Which countries\' authors publish open-access field epidemiology together?',
   network_coauthors: 'Who writes together in Eurosurveillance?',
+  layer_line_errorband_ci: 'How does Manila’s projected rise grow, decade by decade, in each scenario?',
+  map_seven_classes: 'Where is DTP1 coverage lowest, in seven classes?',
+  map_diverging: 'Where did DTP1 coverage rise or fall from 2005 to 2024?',
   rect_heatmap: 'Which syndromes came to which facilities?',
   rect_heatmap_weather: 'How many visits did each facility have each day?',
   rect_lasagna: 'How many visits did each syndrome have each day?',
@@ -330,6 +355,19 @@ for (const g of gallery) {
     continue;
   }
   const chain = upTo(g.repo, g.workflow, g.at);
+  // A TABLE FETCHED WHEN IT IS USED keeps no rows in its bundle (the sea-level example's decades): read here from the
+  // example's repository at the commit its URL names, checked against the digest the step holds.
+  for (const n of chain.nodes) {
+    const url = n.type === 'table_input' && n.params.remote?.url;
+    const at = url && /^https:\/\/raw\.githubusercontent\.com\/digital-twin-ph\/([^/]+)\/([0-9a-f]{40})\/(.+)$/.exec(url);
+    if (!at) continue;
+    const bytes = execFileSync('git', ['-C', join(examples, at[1]), 'show', `${at[2]}:${at[3]}`], {maxBuffer: 1 << 30});
+    const sha256 = createHash('sha256').update(bytes).digest('hex');
+    if (sha256 !== n.params.remote.sha256) throw new Error(`${url}: digest ${sha256}, the step holds ${n.params.remote.sha256}`);
+    const read = await tableFromFetched(new File([bytes], n.params.source?.filename ?? at[3].split('/').pop()), n.params);
+    const {dataRef: _ref, ...rest} = n.params;
+    n.params = {...rest, data: read.data, ...(read.sourceTable ? {sourceTable: read.sourceTable} : {})};
+  }
   for (const d of bundleOf(g.repo).project.dictionaries ?? []) if (!seen.has(d.sha256)) { seen.add(d.sha256); dictionaries.push(d); }
   let last = g.at;
   g.steps.forEach((s, i) => {
@@ -357,9 +395,9 @@ for (const g of gallery) {
     chain.edges.push({id: 'to-chart', from: last, to: 'chart', port: 'records'});
   }
   const key = `${project}/w${workflows.length + 1}`;
-  const doc = {schema: 'fieldwork/workflow/1', name: g.network ? ASK[g.key] : `${g.title}: ${ASK[g.key] ?? g.workflow}`, nodes: chain.nodes, edges: chain.edges, projectId: project, workflowKey: key};
+  const doc = {schema: 'fieldwork/workflow/1', name: g.network || g.fieldworkOnly ? ASK[g.key] : `${g.title}: ${ASK[g.key] ?? g.workflow}`, nodes: chain.nodes, edges: chain.edges, projectId: project, workflowKey: key};
   workflows.push({key, document: doc, gallery: g, figure: g.map || g.network ? g.at : 'chart'});
-  taken.push({workflow: doc.name, vegaLite: g.network ? null : {example: g.key, title: g.title, url: `https://vega.github.io/vega-lite/examples/${g.key}.html`},
+  taken.push({workflow: doc.name, vegaLite: g.network || g.fieldworkOnly ? null : {example: g.key, title: g.title, url: `https://vega.github.io/vega-lite/examples/${g.key}.html`},
     from: g.repo, commit: AT[g.repo], workflowTaken: g.workflow, stepsTaken: chain.nodes.length - g.steps.length - (g.map || g.network ? 0 : 1), stepsAdded: g.steps.map(s => s.params.label)});
 }
 
