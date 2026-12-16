@@ -70,6 +70,20 @@
    "file": "fieldwork-project.json.gz",
    "sha256": "5f4f63458bb7e751714d04a7e3402b3c72b9cac599cd87257cc18442c8fc113e",
    "bytes": 11633273
+  },
+  {
+   "repository": "https://github.com/digital-twin-ph/example-2014-west-africa-ebola-genomics",
+   "commit": "0e5af00158a862173235e56531505f56119daa8d",
+   "file": "fieldwork-project.json.gz",
+   "sha256": "03813ab2a9a844ac2347b844f398f929325f17d9dc93871f3db2c975190216ab",
+   "bytes": 1744198
+  },
+  {
+   "repository": "https://github.com/digital-twin-ph/example-2025-africa-hiv-drug-resistance",
+   "commit": "f7650f707bc52cba249978f8ca12a3fc6f819a23",
+   "file": "fieldwork-project.json.gz",
+   "sha256": "3c4630616304c1e193e8804008f63286f4debe9d8b30ad65a23650842456b7e4",
+   "bytes": 1452421
   }
  ],
  "workflows": [
@@ -751,6 +765,24 @@
     "Age known",
     "Population pyramids, side by side"
    ]
+  },
+  {
+   "workflow": "Phylogenetic tree: How does the 1,610-genome West Africa Ebola phylogeny unfold across countries and time?",
+   "vegaLite": null,
+   "from": "example-2014-west-africa-ebola-genomics",
+   "commit": "0e5af00158a862173235e56531505f56119daa8d",
+   "workflowTaken": "How does the 1,610-genome Ebola phylogeny unfold across countries and time?",
+   "stepsTaken": 3,
+   "stepsAdded": []
+  },
+  {
+   "workflow": "Which South African HIV-1 pol sequences cluster at TN93 <= 0.015 after masking drug-resistance sites?",
+   "vegaLite": null,
+   "from": "example-2025-africa-hiv-drug-resistance",
+   "commit": "f7650f707bc52cba249978f8ca12a3fc6f819a23",
+   "workflowTaken": "Can we call WHO 2009 SDRMs and HIV-1 molecular clusters directly from 277 raw GenBank pol sequences?",
+   "stepsTaken": 6,
+   "stepsAdded": []
   }
  ]
 }

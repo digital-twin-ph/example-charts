@@ -115,6 +115,18 @@ its latest census, one pyramid per census, each bar a percent of its own census'
 | --- | --- | --- |
 | 49 | Population pyramids, side by side | `KEN/age-sex-75plus.csv` (Kenya 1999 and 2019) and `RWA/age-sex-75plus.csv` (Rwanda 1991 and 2022), every age from 75 summed into 75+; Unknown ages left out by Select rows |
 
+## Genomic epidemiology
+
+Fieldwork's own genomic epidemiology visualizations (Experiment 259, Phase B): a scale-barred vector SVG phylogram drawn
+directly by **Phylogenetic tree** (`tree_input`) and harvested into the gallery alongside charts, maps, and networks, plus
+an HIV-1 molecular cluster network computed end-to-end from raw GenBank FASTA sequences through **Sequence data**,
+**Call mutations**, **Genetic distance** (WHO 2009 SDRM-masked TN93), **Shape as a network**, and **Network**.
+
+| | Figure | Taken from |
+| --- | --- | --- |
+| 50 | Phylogenetic tree (1,610 Ebola genomes, colored by country) | [West Africa Ebola genomic epidemiology](https://github.com/digital-twin-ph/example-2014-west-africa-ebola-genomics): How does the 1,610-genome Ebola phylogeny unfold across countries and time? |
+| 51 | HIV-1 pol molecular cluster network (TN93 ≤ 0.015, WHO SDRM-masked) | [Africa HIV drug resistance genomic epidemiology](https://github.com/digital-twin-ph/example-2025-africa-hiv-drug-resistance): Can we call WHO 2009 SDRMs and HIV-1 molecular clusters directly from 277 raw GenBank pol sequences? |
+
 ## Not here yet
 
 Chart draws these; no worked example has the data for them yet:

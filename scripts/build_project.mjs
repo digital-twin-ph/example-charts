@@ -39,6 +39,8 @@ const AT = {
   'example-2026-open-access-epi-journals': '2a3240db6e3f5d68b298395e8acdb079f00bb832',
   'example-2026-syndromic-surveillance': '9c09950378258992c7ee910047e6aca56b726b6b',
   'example-2026-sea-level-rise-philippines': 'a84f43fd1928e6ac5059666fb267c71fa0c422ba',
+  'example-2014-west-africa-ebola-genomics': '0e5af00158a862173235e56531505f56119daa8d',
+  'example-2025-africa-hiv-drug-resistance': 'f7650f707bc52cba249978f8ca12a3fc6f819a23',
 };
 const read = new Map();
 const bundleOf = repo => {
@@ -82,6 +84,9 @@ const reproduceMap = (key, title, repo, workflow, at, settings = {}) => gallery.
 /** A NETWORK FROM A WORKED EXAMPLE (the practitioner, 2026-12-07: "We should also include Network outputs"): the example's
  *  own Network step `at` and every step it reads. Vega-Lite's gallery has no network, so these are Fieldwork's only. */
 const reproduceNetwork = (key, title, repo, workflow, at) => gallery.push({key, title, repo, workflow, at, network: true, steps: []});
+/** A PHYLOGENETIC TREE FROM A WORKED EXAMPLE (experiment 259, Phase B): the example's Phylogenetic tree step and its
+ *  downstream output so the workflow executes cleanly and the Gallery harvests the scale-barred Experiment-256 SVG phylogram. */
+const reproduceTree = (key, title, repo, workflow, at, treeNode) => gallery.push({key, title, repo, workflow, at, treeNode, fieldworkOnly: true, steps: []});
 
 // CENSUS TABLES, read at a pinned commit (the practitioner, 2026-12-09: Kenya and Rwanda, "at the height of the HIV
 // pandemic and the most recent"). Not a worked example: the census-tables repository's own files, each with its provenance.
@@ -295,6 +300,14 @@ own('census_pyramids', 'Population pyramids, side by side', async () => {
   return {nodes, edges};
 });
 
+// Genomic epidemiology (experiment 259, Phase B): Fieldwork's scale-barred SVG phylogram and SDRM-masked TN93 molecular network.
+const EBOV = 'example-2014-west-africa-ebola-genomics';
+const EBOV_W6 = 'How does the 1,610-genome Ebola phylogeny unfold across countries and time?';
+reproduceTree('phylo_ebola_1610', 'Phylogenetic tree (1,610 Ebola genomes)', EBOV, EBOV_W6, 'tbl_clock', 'tree_makona');
+const HIV = 'example-2025-africa-hiv-drug-resistance';
+const HIV_W6 = 'Can we call WHO 2009 SDRMs and HIV-1 molecular clusters directly from 277 raw GenBank pol sequences?';
+reproduceNetwork('network_hiv_pol_clusters', 'HIV-1 pol molecular cluster network', HIV, HIV_W6, 'net_clusters');
+
 // THE QUESTION EACH ANSWERS. A worked example's workflow is named for the question it answers (the practitioner,
 // 2026-11-15), so each is named for its gallery example and its question. Where none is given here, the chart answers
 // the question of the workflow its steps were taken from.
@@ -339,6 +352,8 @@ const ASK = {
   geo_repeat: 'Which streets reach Bunia’s hospital on foot, by source?',
   geo_line: 'How far is Nimule from Pakwach along the Albert Nile?',
   census_pyramids: 'How did Kenya’s and Rwanda’s populations change between a census near the height of HIV and the latest?',
+  phylo_ebola_1610: 'Phylogenetic tree: How does the 1,610-genome West Africa Ebola phylogeny unfold across countries and time?',
+  network_hiv_pol_clusters: 'Which South African HIV-1 pol sequences cluster at TN93 <= 0.015 after masking drug-resistance sites?',
 };
 
 // THE WORKFLOWS, one per gallery example: the example's steps, any added, and the chart named after the gallery example.
@@ -383,8 +398,8 @@ for (const g of gallery) {
     if (s.type === 'apply_ruleset') chain.edges[chain.edges.length - 1].port = 'projections';
     last = id;
   });
-  if (g.network) {
-    // drawn by the example's own Network step, unchanged
+  if (g.network || g.treeNode) {
+    // drawn by the example's own Network step or Phylogenetic tree step, unchanged
   } else if (g.map) {
     const drawn = chain.nodes.find(n => n.id === g.at);
     drawn.params = {...drawn.params, ...g.map}; // the map keeps its own name: Map names are 1–60 characters, and the workflow name carries the Vega-Lite title
@@ -396,9 +411,9 @@ for (const g of gallery) {
   }
   const key = `${project}/w${workflows.length + 1}`;
   const doc = {schema: 'fieldwork/workflow/1', name: g.network || g.fieldworkOnly ? ASK[g.key] : `${g.title}: ${ASK[g.key] ?? g.workflow}`, nodes: chain.nodes, edges: chain.edges, projectId: project, workflowKey: key};
-  workflows.push({key, document: doc, gallery: g, figure: g.map || g.network ? g.at : 'chart'});
+  workflows.push({key, document: doc, gallery: g, figure: g.map || g.network || g.treeNode ? g.at : 'chart', ...(g.treeNode ? {treeNode: g.treeNode} : {})});
   taken.push({workflow: doc.name, vegaLite: g.network || g.fieldworkOnly ? null : {example: g.key, title: g.title, url: `https://vega.github.io/vega-lite/examples/${g.key}.html`},
-    from: g.repo, commit: AT[g.repo], workflowTaken: g.workflow, stepsTaken: chain.nodes.length - g.steps.length - (g.map || g.network ? 0 : 1), stepsAdded: g.steps.map(s => s.params.label)});
+    from: g.repo, commit: AT[g.repo], workflowTaken: g.workflow, stepsTaken: chain.nodes.length - g.steps.length - (g.map || g.network || g.treeNode ? 0 : 1), stepsAdded: g.steps.map(s => s.params.label)});
 }
 
 // EVERY WORKFLOW RUN before anything is written.
@@ -410,7 +425,7 @@ for (const w of workflows) {
   const run = await executeWorkflow(structuredClone(w.document),
     async () => areas.map(id => ({subject: `urn:fieldwork:area:${id}`, predicate: 'urn:fieldwork:readyForSpatialAnalysis', object: 'true'})));
   const failed = run.unfinished?.length ? run.unfinished.map(u => `${u.nodeId}: ${u.message}`).join('; ') : '';
-  const drawn = run.outputs.find(o => o.nodeId === w.figure);
+  const drawn = w.treeNode ? run.phyloSvgs?.[w.treeNode] : run.outputs.find(o => o.nodeId === w.figure);
   if (failed || !drawn) throw new Error(`${w.document.name}: ${failed || 'nothing was drawn'}`);
   console.log(`ran: ${w.document.name}`);
 }
